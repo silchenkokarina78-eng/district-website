@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как это работает — District</title>
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Твои стили -->
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hub.css">
+    <link rel="stylesheet" href="css/how-it-works.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body class="hub-page-body">
+
+    <header>
+        <div id="header-placeholder"></div>
+    </header>
+
+    <!-- =================================================================
+     БЛОК 1: HERO СТРАНИЦЫ «КАК ЭТО РАБОТАЕТ»
+     ================================================================= -->
+<section class="hiw-hero">
+    <div class="hiw-hero__glow"></div>
+
+    <div class="hiw-container">
+        <h1 class="hiw-title">
+            <span data-i18n="hiw.hero.title1">Спорт в Дубае —</span> <br>
+            <span data-i18n="hiw.hero.title2">без хаоса и переплат</span>
+        </h1>
+
+        <p class="hiw-subtitle" data-i18n="hiw.hero.subtitle">
+            Берем рутину на себя: от поиска клуба с тарифами для местных без Emirates ID до подбора напарника вашего уровня.
+        </p>
+
+        <div class="hiw-actions">
+            <a href="hub.html?city=dubai" class="hiw-btn-main">
+                <span data-i18n="hiw.hero.btnMain">Смотреть локации</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+            <a href="#steps" class="hiw-btn-ghost" data-i18n="hiw.hero.btnGhost">Как устроен сервис</a>
+        </div>
+
+        <!-- Визуальный маршрут работы сервиса в 3 шага -->
+        <div class="hiw-pipeline">
+            <!-- Шаг 1 -->
+            <div class="hiw-step-card">
+                <div class="hiw-step-card__top">
+                    <span class="hiw-step-num">01</span>
+                    <div class="hiw-step-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="hiw-step-title" data-i18n="hiw.step1.title">Пишете запрос в Telegram</h3>
+                <p class="hiw-step-desc" data-i18n="hiw.step1.desc">Указываете вид спорта, удобное время и свой уровень игры. Или выбираете локацию прямо на сайте.</p>
+                <div class="hiw-step-tag" data-i18n="hiw.step1.tag">«Падел завтра в 19:00»</div>
+            </div>
+
+            <!-- Шаг 2 -->
+            <div class="hiw-step-card hiw-step-card--accent">
+                <div class="hiw-step-card__top">
+                    <span class="hiw-step-num">02</span>
+                    <div class="hiw-step-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="hiw-step-title" data-i18n="hiw.step2.title">Ищем напарника и даем инсайды</h3>
+                <p class="hiw-step-desc" data-i18n="hiw.step2.desc">Вручную находим игрока вашего уровня в локальных чатах. Плюс вы получаете точные цены и лайфхаки по проходу.</p>
+                <div class="hiw-step-tag" data-i18n="hiw.step2.tag">Обмен контактами</div>
+            </div>
+
+            <!-- Шаг 3 -->
+            <div class="hiw-step-card">
+                <div class="hiw-step-card__top">
+                    <span class="hiw-step-num">03</span>
+                    <div class="hiw-step-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="hiw-step-title" data-i18n="hiw.step3.title">Играете без стресса</h3>
+                <p class="hiw-step-desc" data-i18n="hiw.step3.desc">Вы знаете, где припарковаться и во сколько лучший свет. Если напарник сорвется — поможем перенести игру.</p>
+                <div class="hiw-step-tag" data-i18n="hiw.step3.tag">Поддержка в Telegram</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================
+     БЛОК 2: ПРОБЛЕМЫ РЫНКА
+     ================================================================= -->
+<section class="hiw-pains">
+    <div class="hiw-container">
+        <div class="pains-bento-layout">
+            
+            <!-- Левая колонка: Заголовок и позиционирование -->
+            <div class="pains-bento-info">
+                <h2 class="pains-title">
+                    <span data-i18n="hiw.pains.title1">Почему искать спорт</span> <br>
+                    <span data-i18n="hiw.pains.title2">самостоятельно — сложно</span>
+                </h2>
+                <p class="pains-subtitle" data-i18n="hiw.pains.subtitle">
+                    В новом городе привычная тренировка превращается в квест из закрытых дверей, переплат и ненадежных чатов.
+                </p>
+                <div class="pains-summary-pill">
+                    <span class="pains-summary-dot"></span>
+                    <span data-i18n="hiw.pains.summary">Мы убрали каждый из этих барьеров</span>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Сетка 2x2 из 4 проблем -->
+            <div class="pains-bento-grid">
+                <!-- Карточка 1 -->
+                <div class="pain-bento-card">
+                    <div class="pain-bento-card__top">
+                        <div class="pain-bento-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </div>
+                        <span class="pain-bento-code" data-i18n="hiw.pain1.code">01 • ПОИСК</span>
+                    </div>
+                    <h3 data-i18n="hiw.pain1.title">Часы в старых чатах</h3>
+                    <p data-i18n="hiw.pain1.desc">Инсайды разбросаны по форумам и устаревшим картам. Непонятно, где хорошее покрытие, а где просто дорого.</p>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="pain-bento-card">
+                    <div class="pain-bento-card__top">
+                        <div class="pain-bento-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <span class="pain-bento-code" data-i18n="hiw.pain2.code">02 • ДОСТУП</span>
+                    </div>
+                    <h3 data-i18n="hiw.pain2.title">Закрыто без местного ID</h3>
+                    <p data-i18n="hiw.pain2.desc">Лучшие клубы требуют Emirates ID, местный номер или резидентскую карту. Без них вас просто не пустят на корт.</p>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="pain-bento-card">
+                    <div class="pain-bento-card__top">
+                        <div class="pain-bento-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <span class="pain-bento-code" data-i18n="hiw.pain3.code">03 • ПРАЙС</span>
+                    </div>
+                    <h3 data-i18n="hiw.pain3.title">Наценки ×3 для туристов</h3>
+                    <p data-i18n="hiw.pain3.desc">На ресепшене разовый вход продают втридорога или навязывают годовой контракт со штрафом за отмену.</p>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="pain-bento-card">
+                    <div class="pain-bento-card__top">
+                        <div class="pain-bento-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/>
+                            </svg>
+                        </div>
+                        <span class="pain-bento-code" data-i18n="hiw.pain4.code">04 • ПАРТНЕРЫ</span>
+                    </div>
+                    <h3 data-i18n="hiw.pain4.title">Срывы игр перед выходом</h3>
+                    <p data-i18n="hiw.pain4.desc">Нашел напарника в общем чате, оплатил бронь, а за полчаса до матча он перестал отвечать. Время и деньги сгорели.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- =================================================================
+     БЛОК 3: КАК РАБОТАЕТ DISTRICT (3-колоночный Bento-ряд)
+     ================================================================= -->
+<section class="hiw-steps" id="steps">
+    <div class="hiw-container">
+        <div class="hiw-steps-header">
+            <h2 class="hiw-steps-main-title">
+                <span data-i18n="hiw.steps.title1">Как работает District</span> <br>
+                <span data-i18n="hiw.steps.title2">от выбора локации до игры</span>
+            </h2>
+        </div>
+
+        <div class="hiw-steps-grid">
+            
+            <!-- ШАГ 01 -->
+            <article class="hiw-bento-step">
+                <div class="hiw-step-top">
+                    <span class="hiw-step-badge" data-i18n="hiw.steps.badge1">ШАГ 01 • БАЗА ЛОКАЦИЙ</span>
+                </div>
+                <h3 class="hiw-step-heading" data-i18n="hiw.steps.heading1">Выбираешь место в Дубае</h3>
+                <p class="hiw-step-text" data-i18n="hiw.steps.text1">
+                    Открываешь страницу Дубая и видишь только проверенные клубы и маршруты. Мы отсеяли туристические ловушки и оставили лучшие варианты.
+                </p>
+
+                <div class="hiw-mini-ui">
+                    <div class="mini-ui-row mini-ui-row--active">
+                        <div>
+                            <strong>Padel Edition • Al Quoz</strong>
+                            <span data-i18n="hiw.steps.mini1a">Без Emirates ID • Крытый</span>
+                        </div>
+                        <span class="mini-pill-blue" data-i18n="hiw.steps.miniTop">Топ</span>
+                    </div>
+                    <div class="mini-ui-row">
+                        <div>
+                            <strong>ISD Padel • Sports City</strong>
+                            <span data-i18n="hiw.steps.mini1b">8 кортов • Вечерний свет</span>
+                        </div>
+                        <span class="mini-price" data-i18n="hiw.steps.mini1c">от 120 AED</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ШАГ 02 -->
+            <article class="hiw-bento-step">
+                <div class="hiw-step-top">
+                    <span class="hiw-step-badge" data-i18n="hiw.steps.badge2">ШАГ 02 • ИНСАЙДЫ</span>
+                </div>
+                <h3 class="hiw-step-heading" data-i18n="hiw.steps.heading2">Открываешь скрытые детали</h3>
+                <p class="hiw-step-text" data-i18n="hiw.steps.text2">
+                    Внутри платного доступа (от €9) открываются локальные тарифы, время лучших скидок и лайфхаки по проходу без резидентских карт.
+                </p>
+
+                <div class="hiw-mini-ui">
+                    <div class="mini-compare">
+                        <div class="mini-compare-col">
+                            <span data-i18n="hiw.steps.mini2a">ТУРИСТАМ</span>
+                            <del>380 AED</del>
+                        </div>
+                        <div class="mini-compare-col mini-compare-col--blue">
+                            <span data-i18n="hiw.steps.mini2b">ПО ИНСАЙДУ</span>
+                            <strong>220 AED</strong>
+                        </div>
+                    </div>
+                    <div class="mini-ui-note">
+                        <strong data-i18n="hiw.steps.mini2cLabel">Лайфхак:</strong> <span data-i18n="hiw.steps.mini2cText">в будни с 06:00 до 08:00 тариф ниже. Вход по загранпаспорту.</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ШАГ 03 -->
+            <article class="hiw-bento-step">
+                <div class="hiw-step-top">
+                    <span class="hiw-step-badge" data-i18n="hiw.steps.badge3">ШАГ 03 • ПОДБОР НАПАРНИКА</span>
+                </div>
+                <h3 class="hiw-step-heading" data-i18n="hiw.steps.heading3">Пишешь нам в Telegram</h3>
+                <p class="hiw-step-text" data-i18n="hiw.steps.text3">
+                    Не хотите сидеть в чатах? Мы вручную найдем игрока вашего уровня в локальных сообществах и обменяем контактами.
+                </p>
+
+                <div class="hiw-mini-ui">
+                    <div class="mini-status-line">
+                        <span class="mini-dot"></span>
+                        <span data-i18n="hiw.steps.mini3a">Ассистент в сети</span>
+                    </div>
+                    <div class="mini-ui-row mini-ui-row--active">
+                        <div>
+                            <strong data-i18n="hiw.steps.mini3b">Найден игрок: Марк В.</strong>
+                            <span data-i18n="hiw.steps.mini3c">Уровень NTRP 3.5 • Ждет вашего сообщения</span>
+                        </div>
+                        <span class="mini-pill-blue" data-i18n="hiw.steps.mini3d">Контакт</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =================================================================
+     БЛОК 4: FAQ
+     ================================================================= -->
+<section class="hiw-faq">
+    <div class="hiw-container">
+        <div class="faq-bento-layout">
+            
+            <!-- Левая колонка -->
+            <div class="faq-bento-side">
+                <h2 class="faq-main-title">
+                    <span data-i18n="hiw.faq.title1">Частые вопросы</span> <br>
+                    <span data-i18n="hiw.faq.title2">о работе сервиса</span>
+                </h2>
+                <p class="faq-main-subtitle" data-i18n="hiw.faq.subtitle">
+                    Собрали ответы о доступе в закрытые клубы, поиске напарников и запуске новых городов.
+                </p>
+
+                <div class="faq-support-card">
+                    <div class="faq-support-top">
+                        <span class="faq-support-dot"></span>
+                        <span data-i18n="hiw.faq.supportStatus">Консьерж онлайн</span>
+                    </div>
+                    <h4 class="faq-support-heading" data-i18n="hiw.faq.supportTitle">Остался нестандартный вопрос?</h4>
+                    <p data-i18n="hiw.faq.supportDesc">Напишите нам в Telegram — подскажем по конкретному клубу в Дубае или поможем с выбором тарифа.</p>
+                    <a href="https://t.me/YOUR_MANAGER_USERNAME" target="_blank" class="faq-support-btn">
+                        <span data-i18n="hiw.faq.supportBtn">Задать вопрос в Telegram</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Правая колонка -->
+            <div class="faq-accordion-list" id="districtFaqList">
+                
+                <!-- Вопрос 1 -->
+                <div class="faq-bento-item is-open">
+                    <button type="button" class="faq-bento-question" aria-expanded="true">
+                        <span data-i18n="hiw.faq.q1">Почему я плачу за доступ к базе и инсайдам?</span>
+                        <span class="faq-toggle-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-bento-collapse">
+                        <div class="faq-bento-collapse-inner">
+                            <div class="faq-bento-answer">
+                                <p data-i18n="hiw.faq.a1">Вы платите не за список адресов, а за сэкономленное время и знания. Мы вручную проверяем каждый клуб, собираем инсайды по проходу без местного ID и точные тарифы — подписка окупается уже с первой игры.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div class="faq-bento-item">
+                    <button type="button" class="faq-bento-question" aria-expanded="false">
+                        <span data-i18n="hiw.faq.q2">Как именно вы ищете напарников?</span>
+                        <span class="faq-toggle-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-bento-collapse">
+                        <div class="faq-bento-collapse-inner">
+                            <div class="faq-bento-answer">
+                                <p data-i18n="hiw.faq.a2">Вы оставляете заявку, а мы вручную ищем игрока вашего уровня в проверенных локальных сообществах и чатах Дубая. Найдя подходящего человека, мы знакомим вас и обмениваемся контактами для дальнейшей игры.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div class="faq-bento-item">
+                    <button type="button" class="faq-bento-question" aria-expanded="false">
+                        <span data-i18n="hiw.faq.q3">Сервис работает только в Дубае?</span>
+                        <span class="faq-toggle-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-bento-collapse">
+                        <div class="faq-bento-collapse-inner">
+                            <div class="faq-bento-answer">
+                                <p data-i18n="hiw.faq.a3">Сейчас запущен Дубай — со всеми инсайдами, локациями и ручным поиском напарников. Следующие на очереди — Лиссабон, Барселона и Бали. Оформив годовой доступ сейчас, вы автоматически получите все новые города по мере их запуска.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вопрос 4 -->
+                <div class="faq-bento-item">
+                    <button type="button" class="faq-bento-question" aria-expanded="false">
+                        <span data-i18n="hiw.faq.q4">Нужен ли местный номер телефона или карта банка?</span>
+                        <span class="faq-toggle-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-bento-collapse">
+                        <div class="faq-bento-collapse-inner">
+                            <div class="faq-bento-answer">
+                                <p data-i18n="hiw.faq.a4">Нет. Все локации в нашей базе проверены на вход по обычному загранпаспорту. В описаниях клубов мы указываем, какие способы оплаты они принимают от туристов.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================
+     БЛОК 5: ФИНАЛЬНЫЙ CTA
+     ================================================================= -->
+<section class="hiw-cta">
+    <div class="hiw-container">
+        <div class="hiw-cta-box">
+            <div class="hiw-cta-glow"></div>
+
+            <div class="hiw-cta-content">
+                <div class="hiw-cta-badge">
+                    <span class="hiw-cta-dot"></span>
+                    <span data-i18n="hiw.cta.badge">Запуск за 2 минуты</span>
+                </div>
+
+                <h2 class="hiw-cta-title">
+                    <span data-i18n="hiw.cta.title1">Готовы выйти на корт</span> <br>
+                    <span data-i18n="hiw.cta.title2">в новом городе без переплат?</span>
+                </h2>
+
+                <p class="hiw-cta-desc" data-i18n="hiw.cta.desc">
+                    Выберите хаб и откройте доступ к проверенным клубам, локальным тарифам и живой поддержке консьержа.
+                </p>
+
+                <div class="hiw-cta-actions">
+                    <a href="index.html#cities" class="hiw-btn-main">
+                        <span data-i18n="hiw.cta.btnMain">Выбрать город</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </a>
+                    <a href="index.html#pricing" class="hiw-btn-ghost" data-i18n="hiw.cta.btnGhost">Посмотреть тарифы</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+    <!-- Сюда автоматически вставится футер -->
+    <div id="footer-placeholder"></div> 
+
+    <script src="js/header.js"></script>
+     <script src="js/footer.js"></script>
+
+
+
+       <!-- ... твои остальные скрипты (script.js и т.д.) ... -->
+  
+  <script src="js/locales/ru.js"></script>
+  <script src="js/locales/en.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

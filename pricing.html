@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тарифы и Спортивный Паспорт — District</title>
+      <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/pricing.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+    <!-- Единая шапка подгрузится сюда автоматически из header.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="pricing-main">
+    
+<!-- 1. ПЕРВЫЙ ЭКРАН (HERO) -->
+<section class="pricing-hero">
+    <h1 class="pricing-title">
+        <span data-i18n="pricing.hero.title1">Начни тренироваться в Дубае</span> <br>
+        <span data-i18n="pricing.hero.title2">без местных ID и переплат</span>
+    </h1>
+    <p class="pricing-subtitle" data-i18n="pricing.hero.subtitle">
+        Открывай секретные правила прохода в топовые залы, получай инсайды по честным ценам и доверяй поиск напарников живому ассистенту.
+    </p>
+
+    <!-- Компактная полоса преимуществ -->
+    <div class="pricing-trust-bar">
+        <div class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="pricing.trust1">Доступ сразу после оплаты</span>
+        </div>
+        <div class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="pricing.trust2">Без автосписаний на разовых тарифах</span>
+        </div>
+        <div class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="pricing.trust3">Окупается с первой тренировки</span>
+        </div>
+    </div>
+</section>
+
+<!-- 2. СЕТКА ОСНОВНЫХ ТАРИФОВ -->
+<section class="pricing-cards-section">
+    <div class="pricing-grid">
+
+        <!-- Тариф 1: City Guide -->
+        <article class="plan-card" data-plan="city-guide">
+            <div class="plan-header">
+                <div class="plan-top-row">
+                    <span class="plan-tag" data-i18n="pricing.plan1.tag">Легкий старт</span>
+                </div>
+                <h2 class="plan-name">City Guide</h2>
+                <p class="plan-desc" data-i18n="pricing.plan1.desc">Для туристов, которым нужно просто сходить в зал, студию или на пробежку в одной поездке.</p>
+                <div class="plan-price-box">
+                    <span class="plan-price">$9</span>
+                    <span class="plan-period" data-i18n="pricing.plan1.period">/ разово на 14 дней</span>
+                </div>
+            </div>
+            <ul class="plan-features">
+                <li class="feature-item" data-i18n="pricing.plan1.f1">Полная база <strong>Дубая</strong> (единственный Live-хаб)</li>
+                <li class="feature-item" data-i18n="pricing.plan1.f2">4 вида спорта: фитнес, падел, теннис, бег</li>
+                <li class="feature-item" data-i18n="pricing.plan1.f3">Инсайды: как обходить местные ID и годовые контракты</li>
+                <li class="feature-item" data-i18n="pricing.plan1.f4">Проверенные контакты, парковки и точки входа</li>
+                <li class="feature-item disabled" data-i18n="pricing.plan1.f5">Живой консьерж не входит в этот тариф</li>
+            </ul>
+            <div class="plan-footer">
+                <button class="btn-plan-secondary select-plan-btn" data-plan-name="City Guide ($9)" data-price="9" data-i18n="pricing.plan1.btn">
+                    Выбрать City Guide
+                </button>
+            </div>
+        </article>
+
+        <!-- Тариф 2: Vacation Match -->
+        <article class="plan-card" data-plan="vacation-match">
+            <div class="plan-header">
+                <div class="plan-top-row">
+                    <span class="plan-tag" data-i18n="pricing.plan2.tag">Отпуск под ключ</span>
+                </div>
+                <h2 class="plan-name">Vacation Match</h2>
+                <p class="plan-desc" data-i18n="pricing.plan2.desc">Для игроков в падел и теннис, которые хотят быстро сыграть в отпуске без стресса.</p>
+                <div class="plan-price-box">
+                    <span class="plan-price">$29</span>
+                    <span class="plan-period" data-i18n="pricing.plan2.period">/ разово на 14 дней</span>
+                </div>
+            </div>
+            <ul class="plan-features">
+                <li class="feature-item" data-i18n="pricing.plan2.f1">Всё из тарифа <strong>City Guide</strong></li>
+                <li class="feature-item" data-i18n="pricing.plan2.f2"><strong>1 ручной поиск напарника</strong> (найдем игрока в локальных чатах)</li>
+                <li class="feature-item" data-i18n="pricing.plan2.f3">Обмен контактами и помощь с организацией матча</li>
+                <li class="feature-item" data-i18n="pricing.plan2.f4">Прямая связь с ассистентом в Telegram</li>
+                <li class="feature-item disabled" data-i18n="pricing.plan2.f5">Помощь с переносом игры при отмене напарника</li>
+            </ul>
+            <div class="plan-footer">
+                <button class="btn-plan-secondary select-plan-btn" data-plan-name="Vacation Match ($29)" data-price="29" data-i18n="pricing.plan2.btn">
+                    Выбрать Vacation Match
+                </button>
+            </div>
+        </article>
+
+        <!-- Тариф 3: Dubai Resident -->
+        <article class="plan-card featured" data-plan="dubai-resident">
+            <div class="plan-header">
+                <div class="plan-top-row">
+                    <span class="plan-tag" data-i18n="pricing.plan3.tag">Для экспатов</span>
+                    <span class="plan-popular-badge" data-i18n="pricing.plan3.badge">Хит продаж</span>
+                </div>
+                <h2 class="plan-name">Dubai Resident</h2>
+                <p class="plan-desc" data-i18n="pricing.plan3.desc">Для тех, кто живет в Дубае и хочет играть регулярно.</p>
+                <div class="plan-price-box">
+                    <span class="plan-price">$39</span>
+                    <span class="plan-period" data-i18n="pricing.plan3.period">/ в месяц</span>
+                </div>
+            </div>
+            <ul class="plan-features">
+                <li class="feature-item" data-i18n="pricing.plan3.f1">Полный доступ к базе и лайфхакам <strong>Дубая</strong></li>
+                <li class="feature-item" data-i18n="pricing.plan3.f2"><strong>2 ручных поиска напарника в месяц</strong></li>
+                <li class="feature-item" data-i18n="pricing.plan3.f3">Доступ к проверенным локальным чатам</li>
+                <li class="feature-item" data-i18n="pricing.plan3.f4">Прямая связь с ассистентом в Telegram</li>
+                <li class="feature-item" data-i18n="pricing.plan3.f5">Скидка 20% на дополнительные заявки консьержа</li>
+            </ul>
+            <div class="plan-footer">
+                <button class="btn-plan-primary select-plan-btn" data-plan-name="Dubai Resident ($39/mo)" data-price="39" data-i18n="pricing.plan3.btn">
+                    Оформить Dubai Resident
+                </button>
+            </div>
+        </article>
+
+        <!-- Тариф 4: Annual Club -->
+        <article class="plan-card" data-plan="annual-club">
+            <div class="plan-header">
+                <div class="plan-top-row">
+                    <span class="plan-tag" data-i18n="pricing.plan4.tag">Выгода 40%</span>
+                </div>
+                <h2 class="plan-name">Annual Club</h2>
+                <p class="plan-desc" data-i18n="pricing.plan4.desc">Закройте вопрос спорта на год вперед. Идеально для тех, кто живет в Дубае или регулярно возвращается.</p>
+                <div class="plan-price-box">
+                    <span class="plan-price">$299</span>
+                    <span class="plan-period" data-i18n="pricing.plan4.period">/ в год (~$24.9/мес)</span>
+                </div>
+            </div>
+            <ul class="plan-features">
+                <li class="feature-item" data-i18n="pricing.plan4.f1">Все лайфхаки и база Дубая на <strong>365 дней</strong></li>
+                <li class="feature-item" data-i18n="pricing.plan4.f2"><strong>До 24 ручных поисков в год</strong> (по 2 в месяц)</li>
+                <li class="feature-item" data-i18n="pricing.plan4.f3"><strong>Умная заморозка:</strong> ставьте тариф на паузу, когда уезжаете (до 3 месяцев)</li>
+                <li class="feature-item" data-i18n="pricing.plan4.f4"><strong>Опция «+1 гость»:</strong> приводите друга в заявку бесплатно</li>
+                <li class="feature-item" data-i18n="pricing.plan4.f5"><strong>Доступ ко всем новым городам</strong> (Бали, Европа), как только они откроются</li>
+            </ul>
+            <div class="plan-footer">
+                <button class="btn-plan-secondary select-plan-btn" data-plan-name="Annual Club ($299/yr)" data-price="299" data-i18n="pricing.plan4.btn">
+                    Оформить на год
+                </button>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+<!-- =================================================================
+     4. БЛОК ГАРАНТИЙ
+     ================================================================= -->
+<section class="guarantees-section">
+    <div class="guarantees-strip">
+        
+        <!-- Пункт 1 -->
+        <div class="guarantee-col">
+            <div class="guarantee-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                </svg>
+                <h3 data-i18n="pricing.guarantee1.title">Живая поддержка</h3>
+            </div>
+            <p data-i18n="pricing.guarantee1.desc">Если напарник, найденный через нас, отменит игру в последний момент, мы поможем вам перенести матч или подыщем нового игрока.</p>
+        </div>
+
+        <!-- Пункт 2 -->
+        <div class="guarantee-col">
+            <div class="guarantee-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                <h3 data-i18n="pricing.guarantee2.title">Точные фильтры</h3>
+            </div>
+            <p data-i18n="pricing.guarantee2.desc">Ищите локации по району, цене или покрытию. База структурирована так, чтобы находить нужное место за пару кликов без лишних звонков.</p>
+        </div>
+
+        <!-- Пункт 3 -->
+        <div class="guarantee-col">
+            <div class="guarantee-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
+                <h3 data-i18n="pricing.guarantee3.title">Честная заморозка</h3>
+            </div>
+            <p data-i18n="pricing.guarantee3.desc">Уезжаете из Дубая на время? Поставьте годовой тариф на паузу в один клик — оплаченные дни не сгорят, а по возвращении вы продолжите с того же места.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 5. ЧАСТЫЕ ВОПРОСЫ (FAQ) -->
+<section class="faq-section">
+    <div class="pricing-faq-layout">
+        
+        <!-- Левая колонка -->
+        <div class="pricing-faq-side">
+            <h2 class="pricing-faq-title">
+                <span data-i18n="pricing.faq.title1">Частые вопросы</span> <br>
+                <span data-i18n="pricing.faq.title2">о паспорте и оплате</span>
+            </h2>
+            <p class="pricing-faq-subtitle" data-i18n="pricing.faq.subtitle">
+                Всё о моментальной активации, честных инсайдах и подборе напарников в Дубае.
+            </p>
+
+            <div class="pricing-faq-support">
+                <div class="faq-support-status">
+                    <span class="faq-status-dot"></span>
+                    <span data-i18n="pricing.faq.supportStatus">Консьерж в Telegram</span>
+                </div>
+                <p data-i18n="pricing.faq.supportDesc">Нужна помощь с выбором тарифа или остались вопросы по конкретному клубу?</p>
+                <a href="https://t.me/YOUR_MANAGER_USERNAME" target="_blank" class="faq-support-btn">
+                    <span data-i18n="pricing.faq.supportBtn">Написать ассистенту</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Правая колонка -->
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary class="faq-question">
+                    <span data-i18n="pricing.faq.q1">Как быстро я получу доступ после оплаты?</span>
+                    <div class="faq-plus-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </div>
+                </summary>
+                <div class="faq-answer" data-i18n="pricing.faq.a1">
+                    Сразу после подтверждения оплаты вы получите доступ к закрытому разделу с базой и инсайдами. Вся информация откроется автоматически.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span data-i18n="pricing.faq.q2">Вы бронируете корты за меня?</span>
+                    <div class="faq-plus-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </div>
+                </summary>
+                <div class="faq-answer" data-i18n="pricing.faq.a2">
+                    Нет, мы не бронируем корты. Мы даем вам точные тарифы, контакты клубов и инсайды по проходу, чтобы вы могли сделать это сами без переплат. А для игровых видов спорта — находим напарника и обмениваемся контактами.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span data-i18n="pricing.faq.q3">Что если в моем городе пока нет нужного зала?</span>
+                    <div class="faq-plus-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </div>
+                </summary>
+                <div class="faq-answer" data-i18n="pricing.faq.a3">
+                    Сейчас сервис полностью работает в Дубае. Если вам нужна локация в другом городе — напишите нам, и мы включим ее в список приоритетов для следующего запуска. Подписчики Annual Club получат доступ ко всем новым городам автоматически.
+                </div>
+            </details>
+        </div>
+
+    </div>
+</section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ОФОРМЛЕНИЕ ТАРИФА -->
+    <div class="modal-overlay" id="checkoutModal" hidden>
+        <div class="modal-box">
+            <button class="modal-close" id="closeCheckoutModal" aria-label="Закрыть">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-badge">
+                <span class="modal-badge-dot"></span>
+                <span data-i18n="modal.checkout.badge">Оформление паспорта</span>
+            </div>
+            <h3 id="selectedPlanTitle">Global Nomad ($25/mo)</h3>
+            <p class="modal-desc" data-i18n="modal.checkout.desc">
+                На этапе запуска доступ активируется по персональному ключу сразу после оплаты. Выберите удобный способ:
+            </p>
+            <div class="checkout-actions">
+                <a href="https://t.me" target="_blank" class="btn-plan-primary" id="tgPayLink" data-i18n="modal.checkout.btnTg">
+                    Оформить через Telegram-бота
+                </a>
+                <button class="btn-plan-secondary" id="demoActivateBtn" data-i18n="modal.checkout.btnDemo">
+                    Активировать демо-ключ (для теста)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ВВОД КЛЮЧА ДОСТУПА -->
+    <div class="modal-overlay" id="keyModal" hidden>
+        <div class="modal-box">
+            <button class="modal-close" id="closeKeyModal" aria-label="Закрыть">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-badge">
+                <span class="modal-badge-dot"></span>
+                <span>District Pass</span>
+            </div>
+            <h3 data-i18n="modal.key.title">Активация Спортивного Паспорта</h3>
+            <p class="modal-desc" data-i18n="modal.key.desc">Введите ваш персональный ключ доступа, полученный после оплаты:</p>
+            <form id="accessKeyForm" class="key-form">
+                <input type="text" id="accessKeyInput" placeholder="DISTRICT-2026" required autocomplete="off">
+                <button type="submit" class="btn-plan-primary" data-i18n="modal.key.btn">Открыть доступ</button>
+            </form>
+            <p id="keyStatusMsg" class="status-msg"></p>
+        </div>
+    </div>
+    
+    <!-- Сюда автоматически вставится футер -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/header.js"></script>
+    <script src="js/pricing.js"></script>
+     <script src="js/footer.js"></script>
+
+     
+
+       <!-- ... твои остальные скрипты (script.js и т.д.) ... -->
+  
+  <script src="js/locales/ru.js"></script>
+  <script src="js/locales/en.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

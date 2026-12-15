@@ -1,0 +1,1467 @@
+/* ==========================================================================
+   БАЗА И ПЕРЕМЕННЫЕ (Единый стиль District)
+   ========================================================================== */
+:root {
+    --bg-main: #060608;
+    --bg-card: rgba(14, 15, 20, 0.45);
+    --border-light: rgba(255, 255, 255, 0.08);
+    --accent-blue: #4EA8FF;
+    --text-primary: #FFFFFF;
+    --text-secondary: #8F9CAE;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.about-page-body {
+    background-color: #060608;
+    color: #FFFFFF;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.about-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+
+/* Общие заголовки секций */
+.section-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-blue);
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3.6vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+
+
+/* ==========================================================================
+   БЛОК 1: HERO & СТАТИСТИКА (Чистый Bento-стиль, контейнер 1300px)
+   ========================================================================== */
+.about-hero {
+    position: relative;
+    padding: 210px 0 90px;
+    background-color: var(--bg-main);
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Мягкое голубое свечение сверху по центру */
+.about-hero__glow {
+    position: absolute;
+    top: -140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 440px;
+    background: radial-gradient(ellipse at center, rgba(78, 168, 255, 0.12) 0%, rgba(6, 6, 8, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-container {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 48px;
+    z-index: 2;
+}
+
+/* Уменьшенный, сбалансированный заголовок для внутренней страницы */
+.about-hero-title {
+    font-family: var(--font-main);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.about-hero-title span {
+    color: var(--text-secondary);
+}
+
+.about-hero-subtitle {
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto 64px;
+    font-weight: 400;
+}
+
+/* Сетка из 4 Bento-карточек во всю ширину 1300px */
+.about-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: left;
+}
+
+.about-stat-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.75) 100%);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.25s ease, 
+                box-shadow 0.35s ease;
+}
+
+.about-stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(78, 168, 255, 0.45);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 
+                0 0 28px rgba(78, 168, 255, 0.14), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.about-stat-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+/* Увеличенная иконка 1-в-1 как на главной странице */
+.about-stat-card__icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(78, 168, 255, 0.06);
+    color: var(--accent-blue, #4EA8FF);
+    border: 1px solid rgba(78, 168, 255, 0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.about-stat-card__icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.about-stat-card:hover .about-stat-card__icon {
+    background: var(--accent-blue, #4EA8FF);
+    color: var(--bg-main, #060608);
+    box-shadow: 0 0 20px rgba(78, 168, 255, 0.55);
+    transform: scale(1.04);
+}
+
+
+.about-stat-card:hover .about-stat-card__icon {
+    background: var(--accent-blue);
+    color: var(--bg-main);
+    box-shadow: 0 0 18px rgba(78, 168, 255, 0.5);
+}
+
+.about-stat-card__pill {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    background: rgba(78, 168, 255, 0.08);
+    border: 1px solid rgba(78, 168, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 100px;
+}
+
+.about-stat-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.about-stat-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+}
+
+.about-stat-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ ДЕСКТОПЫ (от 1400px)
+   Больше воздуха и масштаба
+   ========================================================================== */
+@media (min-width: 1400px) {
+    .about-container {
+        max-width: 1400px;
+        padding: 0 56px;
+    }
+
+    .about-hero {
+        padding: 240px 0 110px;
+    }
+
+    .about-hero-title {
+        font-size: 56px;
+        margin-bottom: 24px;
+    }
+
+    .about-hero-subtitle {
+        font-size: 18px;
+        max-width: 720px;
+        margin-bottom: 80px;
+    }
+
+    .about-stats-grid {
+        gap: 28px;
+    }
+
+    .about-stat-card {
+        padding: 32px;
+        border-radius: 18px;
+    }
+
+    .about-stat-num {
+        font-size: 30px;
+    }
+
+    .about-stat-title {
+        font-size: 16px;
+    }
+
+    .about-stat-desc {
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ В ЛАНДШАФТЕ / МАЛЕНЬКИЕ ДЕСКТОПЫ (992px - 1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+    .about-container {
+        padding: 0 36px;
+    }
+
+    .about-hero {
+        padding: 190px 0 80px;
+    }
+
+    .about-hero-title {
+        font-size: 42px;
+    }
+
+    .about-hero-subtitle {
+        font-size: 15px;
+        margin-bottom: 56px;
+    }
+
+    .about-stats-grid {
+        gap: 20px;
+    }
+
+    .about-stat-card {
+        padding: 24px;
+    }
+
+    .about-stat-num {
+        font-size: 24px;
+    }
+
+    .about-stat-title {
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ (768px - 991px)
+   Сетка статистики 2x2
+   ========================================================================== */
+@media (max-width: 991px) {
+    .about-container {
+        padding: 0 32px;
+    }
+
+    .about-hero {
+        padding: 170px 0 70px; /* Под шапку 80px + 90px воздуха */
+    }
+
+    .about-hero-title {
+        font-size: 38px;
+        margin-bottom: 18px;
+    }
+
+    .about-hero-subtitle {
+        font-size: 15px;
+        margin-bottom: 48px;
+        max-width: 580px;
+    }
+
+    .about-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .about-stat-card {
+        padding: 24px;
+    }
+
+    .about-stat-num {
+        font-size: 22px;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    .section-title {
+        font-size: clamp(24px, 3.4vw, 34px);
+    }
+
+    .section-subtitle {
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ МОБИЛЬНЫЕ / МАЛЕНЬКИЕ ПЛАНШЕТЫ (576px - 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    .about-container {
+        padding: 0 24px;
+    }
+
+    .about-hero {
+        padding: 150px 0 60px; /* Под шапку 70px + 80px воздуха */
+    }
+
+    .about-hero__glow {
+        width: 640px;
+        height: 360px;
+        top: -100px;
+    }
+
+    .about-hero-title {
+        font-size: 34px;
+        margin-bottom: 16px;
+    }
+
+    .about-hero-subtitle {
+        font-size: 14px;
+        line-height: 1.55;
+        margin-bottom: 40px;
+    }
+
+    .about-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .about-stat-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .about-stat-card__header {
+        margin-bottom: 16px;
+    }
+
+    .about-stat-card__icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .about-stat-card__icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .about-stat-card__pill {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+
+    .about-stat-num {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    .about-stat-title {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .about-stat-desc {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .section-header {
+        margin-bottom: 32px;
+    }
+
+    .section-tag {
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+
+    .section-title {
+        font-size: clamp(22px, 5vw, 30px);
+        margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: МОБИЛЬНЫЕ УСТРОЙСТВА (до 575px)
+   Сетка статистики в 1 колонку
+   ========================================================================== */
+@media (max-width: 575px) {
+    .about-container {
+        padding: 0 20px;
+    }
+
+    .about-hero {
+        padding: 140px 0 56px;
+    }
+
+    .about-hero__glow {
+        width: 480px;
+        height: 300px;
+        top: -80px;
+    }
+
+    .about-hero-title {
+        font-size: 30px;
+        margin-bottom: 14px;
+    }
+
+    .about-hero-subtitle {
+        font-size: 14px;
+        margin-bottom: 36px;
+    }
+
+    .about-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .about-stat-card {
+        padding: 22px;
+    }
+
+    /* На тач-устройствах отключаем подлёт */
+    .about-stat-card:hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ОЧЕНЬ УЗКИЕ ЭКРАНЫ (до 400px)
+   iPhone SE и подобные
+   ========================================================================== */
+@media (max-width: 400px) {
+    .about-container {
+        padding: 0 16px;
+    }
+
+    .about-hero {
+        padding: 130px 0 48px; /* Под шапку 64px + 66px воздуха */
+    }
+
+    .about-hero__glow {
+        width: 380px;
+        height: 260px;
+    }
+
+    .about-hero-title {
+        font-size: 26px;
+    }
+
+    .about-hero-subtitle {
+        font-size: 13px;
+        margin-bottom: 32px;
+    }
+
+    .about-stat-card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .about-stat-num {
+        font-size: 19px;
+    }
+
+    .about-stat-title {
+        font-size: 12.5px;
+    }
+
+    .about-stat-desc {
+        font-size: 12.5px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    .section-subtitle {
+        font-size: 13px;
+    }
+}
+
+
+
+
+
+
+
+/* ==========================================================================
+   БЛОК 2: ПОСТРОЧНАЯ МАТРИЦА СРАВНЕНИЯ (Синхронизировано с Bento-стилем)
+   ========================================================================== */
+.about-compare-section {
+    padding: 100px 0 110px;
+    background-color: var(--bg-main);
+    position: relative;
+}
+
+.compare-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 56px;
+}
+
+.compare-title {
+    font-family: var(--font-main);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+}
+
+.compare-title span {
+    color: var(--text-secondary); /* Благородный графит как в Hero */
+}
+
+.compare-subtitle {
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Таблица в стиле карточек .about-stat-card */
+.compare-matrix {
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.75) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px; /* Единый радиус со всеми Bento-блоками */
+    overflow: hidden;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.compare-head-row,
+.compare-row {
+    display: grid;
+    grid-template-columns: 1.05fr 1.45fr 1.5fr;
+    align-items: center;
+}
+
+.compare-head-row {
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.compare-head-row > div,
+.compare-row > div {
+    padding: 24px 28px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.compare-head-row .col-topic {
+    color: var(--text-secondary);
+}
+
+/* Убрали красный цвет, сделали строгий приглушенный монохром */
+.compare-head-row .col-bad {
+    color: rgba(255, 255, 255, 0.45);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.compare-head-row .col-good {
+    color: var(--accent-blue);
+    background: linear-gradient(180deg, rgba(78, 168, 255, 0.1) 0%, rgba(78, 168, 255, 0.06) 100%);
+    border-left: 1px solid rgba(78, 168, 255, 0.22);
+}
+
+.compare-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.25s ease;
+}
+
+.compare-row:last-child {
+    border-bottom: none;
+}
+
+.compare-row:hover {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.compare-row .col-topic {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    gap: 14px;
+}
+
+/* Фирменный квадрат под иконку как в 1-м блоке */
+.topic-icon-box {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: rgba(78, 168, 255, 0.06);
+    color: var(--accent-blue);
+    border: 1px solid rgba(78, 168, 255, 0.18);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.compare-row:hover .topic-icon-box {
+    background: var(--accent-blue);
+    color: var(--bg-main);
+    box-shadow: 0 0 16px rgba(78, 168, 255, 0.45);
+}
+
+.compare-row .col-bad {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.compare-row .col-good {
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 400;
+    color: var(--text-primary);
+    background: rgba(78, 168, 255, 0.04);
+    border-left: 1px solid rgba(78, 168, 255, 0.18);
+}
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ ДЕСКТОПЫ (от 1400px)
+   Больше воздуха и масштаба
+   ========================================================================== */
+@media (min-width: 1400px) {
+    .about-compare-section {
+        padding: 120px 0 130px;
+    }
+
+    .compare-header {
+        margin-bottom: 64px;
+    }
+
+    .compare-title {
+        font-size: 48px;
+        margin-bottom: 22px;
+    }
+
+    .compare-subtitle {
+        font-size: 17px;
+    }
+
+    .compare-head-row > div,
+    .compare-row > div {
+        padding: 28px 32px;
+    }
+
+    .compare-row .col-topic {
+        font-size: 16px;
+        gap: 16px;
+    }
+
+    .topic-icon-box {
+        width: 38px;
+        height: 38px;
+    }
+
+    .compare-row .col-bad,
+    .compare-row .col-good {
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ В ЛАНДШАФТЕ / МАЛЕНЬКИЕ ДЕСКТОПЫ (992px - 1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+    .about-compare-section {
+        padding: 90px 0 100px;
+    }
+
+    .compare-header {
+        margin-bottom: 48px;
+    }
+
+    .compare-title {
+        font-size: 38px;
+    }
+
+    .compare-subtitle {
+        font-size: 15px;
+    }
+
+    .compare-head-row > div,
+    .compare-row > div {
+        padding: 22px 24px;
+    }
+
+    .compare-row .col-topic {
+        font-size: 14px;
+        gap: 12px;
+    }
+
+    .topic-icon-box {
+        width: 32px;
+        height: 32px;
+    }
+
+    .compare-row .col-bad,
+    .compare-row .col-good {
+        font-size: 13.5px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ (768px - 991px)
+   Таблица всё ещё в 3 колонки, но компактнее
+   ========================================================================== */
+@media (max-width: 991px) {
+    .about-compare-section {
+        padding: 80px 0 90px;
+    }
+
+    .compare-header {
+        margin-bottom: 40px;
+    }
+
+    .compare-title {
+        font-size: 34px;
+        margin-bottom: 16px;
+    }
+
+    .compare-subtitle {
+        font-size: 14.5px;
+    }
+
+    .compare-head-row > div,
+    .compare-row > div {
+        padding: 20px 18px;
+    }
+
+    .compare-head-row {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+    }
+
+    .compare-row .col-topic {
+        font-size: 14px;
+        gap: 10px;
+    }
+
+    .topic-icon-box {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+    }
+
+    .compare-row .col-bad,
+    .compare-row .col-good {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .compare-matrix {
+        border-radius: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: МОБИЛЬНЫЕ УСТРОЙСТВА (до 767px)
+   Таблица превращается в карточки с метками колонок
+   ========================================================================== */
+@media (max-width: 767px) {
+    .about-compare-section {
+        padding: 70px 0 80px;
+    }
+
+    .compare-header {
+        margin-bottom: 32px;
+    }
+
+    .compare-title {
+        font-size: 28px;
+        margin-bottom: 14px;
+    }
+
+    .compare-subtitle {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    /* Скрываем шапку таблицы */
+    .compare-head-row {
+        display: none;
+    }
+
+    .compare-matrix {
+        border-radius: 14px;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Каждая строка — отдельная карточка */
+    .compare-row {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .compare-row:last-child {
+        border-bottom: none;
+    }
+
+    .compare-row > div {
+        padding: 0;
+        border-left: none !important;
+        background: transparent !important;
+    }
+
+    /* Тема (заголовок карточки) */
+    .compare-row .col-topic {
+        font-size: 15px;
+        margin-bottom: 4px;
+        gap: 12px;
+    }
+
+    .topic-icon-box {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Метки для колонок "Плохо" и "Хорошо" */
+    .compare-row .col-bad::before,
+    .compare-row .col-good::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+        opacity: 0.55;
+    }
+
+    .compare-row .col-bad::before {
+        color: var(--text-secondary);
+    }
+
+    .compare-row .col-good::before {
+        color: var(--accent-blue);
+    }
+
+    .compare-row .col-bad {
+        font-size: 13.5px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .compare-row .col-good {
+        color: var(--text-primary);
+        font-size: 13.5px;
+        padding: 12px 14px;
+        background: rgba(78, 168, 255, 0.05);
+        border: 1px solid rgba(78, 168, 255, 0.15);
+        border-radius: 10px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ МОБИЛЬНЫЕ (576px - 767px)
+   ========================================================================== */
+@media (max-width: 575px) {
+    .about-compare-section {
+        padding: 60px 0 70px;
+    }
+
+    .compare-title {
+        font-size: 26px;
+    }
+
+    .compare-row {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .compare-row .col-topic {
+        font-size: 14px;
+    }
+
+    .topic-icon-box {
+        width: 30px;
+        height: 30px;
+    }
+
+    .compare-row .col-bad,
+    .compare-row .col-good {
+        font-size: 13px;
+    }
+
+    .compare-row .col-good {
+        padding: 10px 12px;
+    }
+
+    /* Отключаем подлёт на тач-устройствах */
+    .compare-row:hover {
+        background: transparent;
+    }
+
+    .compare-row:hover .topic-icon-box {
+        background: rgba(78, 168, 255, 0.06);
+        color: var(--accent-blue);
+        box-shadow: none;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ОЧЕНЬ УЗКИЕ ЭКРАНЫ (до 400px)
+   iPhone SE и подобные
+   ========================================================================== */
+@media (max-width: 400px) {
+    .about-compare-section {
+        padding: 52px 0 60px;
+    }
+
+    .compare-header {
+        margin-bottom: 28px;
+    }
+
+    .compare-title {
+        font-size: 23px;
+        margin-bottom: 12px;
+    }
+
+    .compare-subtitle {
+        font-size: 13px;
+    }
+
+    .compare-row {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .compare-row .col-topic {
+        font-size: 13.5px;
+        gap: 10px;
+    }
+
+    .topic-icon-box {
+        width: 28px;
+        height: 28px;
+    }
+
+    .compare-row .col-bad,
+    .compare-row .col-good {
+        font-size: 12.5px;
+        line-height: 1.5;
+    }
+
+    .compare-row .col-bad::before,
+    .compare-row .col-good::before {
+        font-size: 9px;
+        margin-bottom: 4px;
+    }
+
+    .compare-row .col-good {
+        padding: 9px 11px;
+        border-radius: 8px;
+    }
+
+    .compare-matrix {
+        border-radius: 12px;
+    }
+}
+/* ==========================================================================
+   БЛОК 4: ФИНАЛЬНЫЙ CTA (Split Bento + 3D Passport Card)
+   ========================================================================== */
+.about-cta-section {
+    padding: 60px 0 120px;
+    background-color: var(--bg-main);
+}
+
+.cta-bento-wrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(18, 20, 27, 0.72) 0%, rgba(10, 11, 15, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 60px 64px;
+    overflow: hidden;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.cta-bento-glow {
+    position: absolute;
+    top: -100px;
+    right: -60px;
+    width: 540px;
+    height: 540px;
+    background: radial-gradient(circle, rgba(78, 168, 255, 0.14) 0%, rgba(6, 6, 8, 0) 68%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Левая колонка */
+.cta-bento-left {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+}
+
+.cta-status-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+}
+
+.cta-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 8px var(--accent-blue);
+}
+
+.cta-bento-title {
+    font-family: var(--font-main);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+}
+
+.cta-bento-title span {
+    color: var(--text-secondary);
+}
+
+.cta-bento-desc {
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin-bottom: 36px;
+    font-weight: 400;
+}
+
+.cta-bento-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.cta-btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent-blue);
+    color: #060608;
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 100px;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(78, 168, 255, 0.25);
+}
+
+.cta-btn-main:hover {
+    background: var(--accent-blue-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(78, 168, 255, 0.4);
+}
+
+.cta-btn-main svg {
+    transition: transform 0.25s ease;
+}
+
+.cta-btn-main:hover svg {
+    transform: translateX(3px);
+}
+
+.cta-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 100px;
+    transition: all 0.25s ease;
+}
+
+.cta-btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* Правая колонка: Проработанный цифровой паспорт */
+.cta-bento-right {
+    position: relative;
+    z-index: 2;
+    padding-top: 12px;
+}
+
+/* Вторая карточка на фоне для эффекта глубины стопки */
+.passport-stack-back {
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 40px;
+    background: rgba(78, 168, 255, 0.06);
+    border: 1px solid rgba(78, 168, 255, 0.18);
+    border-radius: 16px;
+    z-index: 1;
+    transition: transform 0.4s ease;
+}
+
+.cta-bento-wrapper:hover .passport-stack-back {
+    transform: translateY(-4px);
+}
+
+.passport-card {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(155deg, rgba(24, 28, 39, 0.95) 0%, rgba(11, 13, 19, 0.98) 100%);
+    border: 1px solid rgba(78, 168, 255, 0.32);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.75),
+                0 0 32px rgba(78, 168, 255, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.cta-bento-wrapper:hover .passport-card {
+    transform: translateY(-3px);
+    border-color: rgba(78, 168, 255, 0.55);
+}
+
+/* Шапка пропуска */
+.passport-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.passport-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.passport-chip {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(78, 168, 255, 0.1);
+    border: 1px solid rgba(78, 168, 255, 0.25);
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.passport-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+}
+
+.passport-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.passport-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent-blue);
+    background: rgba(78, 168, 255, 0.1);
+    border: 1px solid rgba(78, 168, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 100px;
+}
+
+.verified-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 8px var(--accent-blue);
+}
+
+/* Блок талона бронирования */
+.passport-booking {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.booking-row-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.booking-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent-blue);
+    margin-bottom: 4px;
+}
+
+.booking-club {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.booking-price-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #060608;
+    background: var(--accent-blue);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.booking-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.spec-item span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 3px;
+}
+
+.spec-item strong {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Линия отрыва / перфорация */
+.passport-perforation {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 18px -24px;
+}
+
+.perf-line {
+    width: 100%;
+    height: 1px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.perf-notch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0d0f14;
+    border: 1px solid rgba(78, 168, 255, 0.25);
+    flex-shrink: 0;
+}
+
+.perf-notch--left {
+    margin-left: -7px;
+}
+
+.perf-notch--right {
+    margin-right: -7px;
+}
+
+/* Нижняя часть с гарантией и штрих-кодом */
+.passport-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.passport-guarantee {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.passport-guarantee svg {
+    color: var(--accent-blue);
+    flex-shrink: 0;
+}
+
+/* Декоративный штрих-код */
+.passport-barcode {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 18px;
+    opacity: 0.45;
+}
+
+.passport-barcode span {
+    display: block;
+    height: 100%;
+    background: var(--text-primary);
+}
+
+.passport-barcode span:nth-child(odd) { width: 2px; }
+.passport-barcode span:nth-child(even) { width: 1px; }
+.passport-barcode span:nth-child(3n) { width: 3px; }
+
+/* Адаптив */
+@media (max-width: 1080px) {
+    .cta-bento-wrapper {
+        grid-template-columns: 1fr;
+        padding: 44px 32px;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cta-bento-wrapper {
+        padding: 32px 20px;
+    }
+    .cta-bento-title {
+        font-size: 30px;
+    }
+    .booking-specs {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .cta-bento-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .cta-btn-main, .cta-btn-ghost {
+        width: 100%;
+        justify-content: center;
+    }
+}

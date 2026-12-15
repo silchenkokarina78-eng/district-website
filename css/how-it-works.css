@@ -1,0 +1,1681 @@
+/* ==========================================================================
+   ПЕРЕМЕННЫЕ ДЛЯ СТРАНИЦЫ "КАК ЭТО РАБОТАЕТ"
+   ========================================================================== */
+:root {
+    /* Цвета */
+    --bg-main: #060608;
+    --bg-card: rgba(14, 15, 20, 0.45);
+    --bg-card-gradient-start: rgba(20, 22, 30, 0.65);
+    --bg-card-gradient-end: rgba(12, 13, 18, 0.78);
+    --accent-blue: #4EA8FF;
+    --accent-blue-hover: #2F8FFF;
+    --accent-blue-bg: rgba(78, 168, 255, 0.06);
+    --accent-blue-border: rgba(78, 168, 255, 0.18);
+    --accent-blue-border-hover: rgba(78, 168, 255, 0.5);
+    --text-primary: #FFFFFF;
+    --text-secondary: #8F9CAE;
+    --border-light: rgba(255, 255, 255, 0.08);
+    --border-light-hover: rgba(255, 255, 255, 0.12);
+    
+    /* Шрифты */
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    /* Размеры контейнера */
+    --container-max-width: 1300px;
+    --container-padding-desktop: 48px;
+    --container-padding-tablet: 32px;
+    --container-padding-mobile: 20px;
+    --container-padding-small: 16px;
+    
+    /* Отступы секций (от шапки) */
+    --section-padding-desktop: 240px 0 120px;
+    --section-padding-large: 190px 0 80px;
+    --section-padding-tablet: 170px 0 70px;
+    --section-padding-mobile: 150px 0 60px;
+    --section-padding-small: 140px 0 56px;
+    --section-padding-tiny: 130px 0 48px;
+    
+    /* Размеры шрифтов */
+    --title-size-desktop: 56px;
+    --title-size-large: 48px;
+    --title-size-medium: 42px;
+    --title-size-tablet: 36px;
+    --title-size-mobile: 30px;
+    --title-size-small: 28px;
+    --title-size-tiny: 24px;
+    
+    --subtitle-size-desktop: 18px;
+    --subtitle-size-large: 16px;
+    --subtitle-size-mobile: 14px;
+    --subtitle-size-tiny: 13px;
+    
+    /* Отступы между элементами */
+    --gap-desktop: 28px;
+    --gap-large: 24px;
+    --gap-medium: 20px;
+    --gap-tablet: 16px;
+    --gap-mobile: 14px;
+    --gap-small: 12px;
+    --gap-tiny: 10px;
+    
+    /* Радиусы */
+    --radius-card-desktop: 18px;
+    --radius-card-tablet: 14px;
+    --radius-card-mobile: 12px;
+    --radius-pill: 100px;
+}
+
+
+/* ==========================================================================
+   БЛОК 1: HERO «КАК ЭТО РАБОТАЕТ»
+   ========================================================================== */
+.hiw-hero {
+    position: relative;
+    padding: var(--section-padding-desktop);
+    background-color: var(--bg-main);
+    font-family: var(--font-main);
+    overflow: hidden;
+    text-align: center;
+}
+
+.hiw-hero__glow {
+    position: absolute;
+    top: -140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 440px;
+    background: radial-gradient(ellipse at center, rgba(78, 168, 255, 0.12) 0%, rgba(6, 6, 8, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hiw-container {
+    position: relative;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding-desktop);
+    z-index: 2;
+}
+
+.hiw-title {
+    font-family: var(--font-main);
+    font-size: var(--title-size-large);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.hiw-title span {
+    color: var(--text-secondary);
+}
+
+.hiw-subtitle {
+    font-family: var(--font-main);
+    font-size: var(--subtitle-size-large);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto 36px;
+    font-weight: 400;
+}
+
+.hiw-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+}
+
+.hiw-btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent-blue);
+    color: var(--bg-main);
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: var(--radius-pill);
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(78, 168, 255, 0.25);
+}
+
+.hiw-btn-main:hover {
+    background: var(--accent-blue-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(78, 168, 255, 0.4);
+}
+
+.hiw-btn-main svg {
+    transition: transform 0.25s ease;
+}
+
+.hiw-btn-main:hover svg {
+    transform: translateX(3px);
+}
+
+.hiw-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light-hover);
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: var(--radius-pill);
+    transition: all 0.25s ease;
+}
+
+.hiw-btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.hiw-pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap-large);
+    text-align: left;
+    align-items: start;
+}
+
+.hiw-step-card {
+    position: relative;
+    height: auto !important;
+    min-height: 0 !important;
+    background: linear-gradient(180deg, var(--bg-card-gradient-start) 0%, var(--bg-card-gradient-end) 100%);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card-desktop);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease,
+                box-shadow 0.35s ease;
+}
+
+.hiw-step-card--accent {
+    border-color: rgba(78, 168, 255, 0.24);
+    background: linear-gradient(180deg, rgba(22, 27, 38, 0.75) 0%, rgba(12, 14, 20, 0.85) 100%);
+}
+
+.hiw-step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-blue-border-hover);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+                0 0 28px rgba(78, 168, 255, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hiw-step-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.hiw-step-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    background: var(--accent-blue-bg);
+    border: 1px solid var(--accent-blue-border);
+    padding: 4px 10px;
+    border-radius: 7px;
+}
+
+.hiw-step-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--accent-blue-bg);
+    color: var(--accent-blue);
+    border: 1px solid var(--accent-blue-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.hiw-step-card:hover .hiw-step-icon {
+    background: var(--accent-blue);
+    color: var(--bg-main);
+    box-shadow: 0 0 18px rgba(78, 168, 255, 0.5);
+}
+
+.hiw-step-title {
+    font-family: var(--font-main);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.hiw-step-desc {
+    font-family: var(--font-main);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+}
+
+.hiw-step-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    background: var(--accent-blue-bg);
+    border: 1px solid var(--accent-blue-border);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+}
+
+
+/* ==========================================================================
+   АДАПТИВ С ИСПОЛЬЗОВАНИЕМ ПЕРЕМЕННЫХ
+   ========================================================================== */
+
+/* Большие десктопы (от 1400px) */
+@media (min-width: 1400px) {
+    .hiw-hero {
+        padding: var(--section-padding-desktop);
+    }
+
+    .hiw-container {
+        max-width: 1400px;
+        padding: 0 56px;
+    }
+
+    .hiw-title {
+        font-size: var(--title-size-desktop);
+        margin-bottom: 24px;
+    }
+
+    .hiw-subtitle {
+        font-size: var(--subtitle-size-desktop);
+        max-width: 720px;
+        margin-bottom: 44px;
+    }
+
+    .hiw-actions {
+        margin-bottom: 80px;
+        gap: 18px;
+    }
+
+    .hiw-pipeline {
+        gap: var(--gap-desktop);
+    }
+
+    .hiw-step-card {
+        padding: 24px 28px;
+        border-radius: var(--radius-card-desktop);
+    }
+
+    .hiw-step-title {
+        font-size: 19px;
+        margin-bottom: 8px;
+    }
+
+    .hiw-step-desc {
+        font-size: 14.5px;
+        margin-bottom: 18px;
+    }
+
+    .hiw-step-icon {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* Планшеты в ландшафте (992px - 1199px) */
+@media (max-width: 1199px) {
+    .hiw-hero {
+        padding: var(--section-padding-large);
+    }
+
+    .hiw-container {
+        padding: 0 36px;
+    }
+
+    .hiw-title {
+        font-size: var(--title-size-medium);
+    }
+
+    .hiw-subtitle {
+        font-size: var(--subtitle-size-large);
+        margin-bottom: 32px;
+    }
+
+    .hiw-actions {
+        margin-bottom: 56px;
+    }
+
+    .hiw-pipeline {
+        gap: var(--gap-medium);
+    }
+
+    .hiw-step-card {
+        padding: 18px 22px;
+    }
+
+    .hiw-step-title {
+        font-size: 16px;
+    }
+
+    .hiw-step-desc {
+        font-size: 13px;
+    }
+}
+
+/* Планшеты (768px - 991px) */
+@media (max-width: 991px) {
+    .hiw-hero {
+        padding: var(--section-padding-tablet);
+    }
+
+    .hiw-container {
+        padding: 0 var(--container-padding-tablet);
+    }
+
+    .hiw-title {
+        font-size: var(--title-size-tablet);
+        margin-bottom: 18px;
+    }
+
+    .hiw-subtitle {
+        font-size: var(--subtitle-size-large);
+        margin-bottom: 28px;
+        max-width: 580px;
+    }
+
+    .hiw-actions {
+        margin-bottom: 48px;
+        gap: 12px;
+    }
+
+    .hiw-btn-main,
+    .hiw-btn-ghost {
+        font-size: 14px;
+        padding: 13px 26px;
+    }
+
+    .hiw-pipeline {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--gap-tablet);
+    }
+
+    .hiw-step-card {
+        padding: 18px 20px;
+        border-radius: var(--radius-card-tablet);
+    }
+
+    .hiw-step-card__top {
+        margin-bottom: 10px;
+    }
+
+    .hiw-step-num {
+        font-size: 11px;
+        padding: 3px 9px;
+    }
+
+    .hiw-step-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hiw-step-title {
+        font-size: 15.5px;
+        margin-bottom: 5px;
+    }
+
+    .hiw-step-desc {
+        font-size: 13px;
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+
+    .hiw-step-tag {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+}
+
+/* Большие мобильные (576px - 767px) */
+@media (max-width: 767px) {
+    .hiw-hero {
+        padding: var(--section-padding-mobile);
+    }
+
+    .hiw-hero__glow {
+        width: 640px;
+        height: 360px;
+        top: -100px;
+    }
+
+    .hiw-container {
+        padding: 0 24px;
+    }
+
+    .hiw-title {
+        font-size: var(--title-size-mobile);
+        margin-bottom: 14px;
+    }
+
+    .hiw-subtitle {
+        font-size: var(--subtitle-size-mobile);
+        line-height: 1.55;
+        margin-bottom: 24px;
+    }
+
+    .hiw-actions {
+        margin-bottom: 40px;
+        gap: var(--gap-tiny);
+    }
+
+    .hiw-btn-main,
+    .hiw-btn-ghost {
+        font-size: 14px;
+        padding: 13px 22px;
+    }
+
+    .hiw-pipeline {
+        grid-template-columns: 1fr;
+        gap: var(--gap-mobile);
+    }
+
+    .hiw-step-card {
+        padding: 20px 22px;
+    }
+
+    .hiw-step-card__top {
+        margin-bottom: 12px;
+    }
+
+    .hiw-step-title {
+        font-size: 16px;
+    }
+
+    .hiw-step-desc {
+        font-size: 13.5px;
+        margin-bottom: 14px;
+    }
+
+    .hiw-step-card:hover {
+        transform: none;
+    }
+
+    .hiw-step-card:hover .hiw-step-icon {
+        background: var(--accent-blue-bg);
+        color: var(--accent-blue);
+        box-shadow: none;
+    }
+}
+/* Мобильные устройства (до 575px) */
+@media (max-width: 575px) {
+    .hiw-hero {
+        padding: var(--section-padding-small);
+    }
+
+    .hiw-hero__glow {
+        width: 480px;
+        height: 300px;
+        top: -80px;
+    }
+
+    .hiw-container {
+        padding: 0 var(--container-padding-mobile);
+    }
+
+    .hiw-title {
+        font-size: var(--title-size-small);
+        margin-bottom: 12px;
+    }
+
+    .hiw-subtitle {
+        font-size: var(--subtitle-size-mobile);
+        margin-bottom: 22px;
+    }
+
+    .hiw-actions {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 36px;
+        gap: var(--gap-tiny);
+    }
+
+    .hiw-btn-main,
+    .hiw-btn-ghost {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        justify-content: center;
+        font-size: 14px;
+        padding: 14px 22px;
+    }
+
+    .hiw-pipeline {
+        gap: var(--gap-small);
+    }
+
+    .hiw-step-card {
+        padding: 18px 20px;
+        border-radius: var(--radius-card-tablet);
+    }
+
+    .hiw-step-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hiw-step-title {
+        font-size: 15.5px;
+    }
+
+    .hiw-step-desc {
+        font-size: 13px;
+    }
+}
+
+/* Очень узкие экраны (до 400px) */
+@media (max-width: 400px) {
+    .hiw-hero {
+        padding: var(--section-padding-tiny);
+    }
+
+    .hiw-hero__glow {
+        width: 380px;
+        height: 260px;
+    }
+
+    .hiw-container {
+        padding: 0 var(--container-padding-small);
+    }
+
+    .hiw-title {
+        font-size: var(--title-size-tiny);
+        margin-bottom: 10px;
+    }
+
+    .hiw-subtitle {
+        font-size: var(--subtitle-size-tiny);
+        margin-bottom: 20px;
+    }
+
+    .hiw-actions {
+        margin-bottom: 32px;
+    }
+
+    .hiw-btn-main,
+    .hiw-btn-ghost {
+        max-width: 280px;
+        font-size: 13.5px;
+        padding: 13px 20px;
+    }
+
+    .hiw-step-card {
+        padding: 16px 18px;
+        border-radius: var(--radius-card-mobile);
+    }
+
+    .hiw-step-card__top {
+        margin-bottom: 10px;
+    }
+
+    .hiw-step-num {
+        font-size: 10.5px;
+        padding: 3px 8px;
+    }
+
+    .hiw-step-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .hiw-step-title {
+        font-size: 15px;
+    }
+
+    .hiw-step-desc {
+        font-size: 12.5px;
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+
+    .hiw-step-tag {
+        font-size: 11px;
+        padding: 4px 9px;
+    }
+}
+
+
+
+
+
+/* ==========================================================================
+   БЛОК 2: ПРОБЛЕМЫ РЫНКА (Bento 1/3 + 2/3, строго в стиле District)
+   ========================================================================== */
+.hiw-pains {
+    padding: 90px 0 100px;
+    background-color: var(--bg-main, #060608);
+    font-family: var(--font-main, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.pains-bento-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.45fr;
+    gap: 48px;
+    align-items: center;
+}
+
+/* Левая колонка */
+.pains-bento-info {
+    text-align: left;
+}
+
+.pains-title {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin-bottom: 18px;
+}
+
+.pains-title span {
+    color: #8F9CAE;
+}
+
+.pains-subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    margin-bottom: 28px;
+    max-width: 380px;
+}
+
+.pains-summary-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #FFFFFF;
+    background: rgba(78, 168, 255, 0.08);
+    border: 1px solid rgba(78, 168, 255, 0.22);
+    padding: 9px 16px;
+    border-radius: 100px;
+}
+
+.pains-summary-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4EA8FF;
+    box-shadow: 0 0 10px #4EA8FF;
+}
+
+/* Правая колонка: Сетка 2x2 */
+.pains-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.pain-bento-card {
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.78) 100%);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: left;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease,
+                box-shadow 0.35s ease;
+}
+
+.pain-bento-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(78, 168, 255, 0.45);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+                0 0 26px rgba(78, 168, 255, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.pain-bento-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.pain-bento-icon {
+    width: 34px;
+    height: 34px;
+    background: rgba(78, 168, 255, 0.06);
+    color: #4EA8FF;
+    border: 1px solid rgba(78, 168, 255, 0.18);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.pain-bento-card:hover .pain-bento-icon {
+    background: #4EA8FF;
+    color: #060608;
+    box-shadow: 0 0 16px rgba(78, 168, 255, 0.45);
+}
+
+.pain-bento-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.38);
+}
+
+.pain-bento-card h3 {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+.pain-bento-card p {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #8F9CAE;
+    margin: 0;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+    .pains-bento-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .pains-subtitle {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .pains-bento-grid {
+        grid-template-columns: 1fr;
+    }
+    .pains-title {
+        font-size: 32px;
+    }
+}
+
+
+
+/* ==========================================================================
+   БЛОК 3: КАК РАБОТАЕТ DISTRICT (3-КОЛОНОЧНЫЙ BENTO-РЯД)
+   ========================================================================== */
+.hiw-steps {
+    padding: 100px 0 110px;
+    background-color: var(--bg-main, #060608);
+    font-family: var(--font-main, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    position: relative;
+}
+
+/* Выровнено строго по боковым границам шапки (1300px + 48px отступы) */
+.hiw-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 48px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.hiw-steps-header {
+    text-align: center;
+    max-width: 880px;
+    margin: 0 auto 64px;
+}
+
+.hiw-steps-main-title {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.hiw-steps-main-title span {
+    color: #8F9CAE;
+}
+
+/* Сетка из 3 одинаковых карточек в ряд */
+.hiw-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.hiw-bento-step {
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.78) 100%);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease,
+                box-shadow 0.35s ease;
+}
+
+.hiw-bento-step:hover {
+    transform: translateY(-4px);
+    border-color: rgba(78, 168, 255, 0.45);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+                0 0 28px rgba(78, 168, 255, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hiw-step-top {
+    margin-bottom: 16px;
+}
+
+.hiw-step-badge {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #4EA8FF;
+    background: rgba(78, 168, 255, 0.08);
+    border: 1px solid rgba(78, 168, 255, 0.22);
+    padding: 4px 11px;
+    border-radius: 100px;
+}
+
+.hiw-step-heading {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 10px;
+}
+
+.hiw-step-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #8F9CAE;
+    margin: 0 0 24px;
+    flex-grow: 1; /* Прижимает нижние превью-виджеты строго в одну линию */
+}
+
+/* Нижние компактные UI-виджеты внутри карточек */
+.hiw-mini-ui {
+    background: rgba(6, 7, 10, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mini-ui-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mini-ui-row--active {
+    background: rgba(78, 168, 255, 0.07);
+    border-color: rgba(78, 168, 255, 0.24);
+}
+
+.mini-ui-row strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+}
+
+.mini-ui-row span {
+    display: block;
+    font-size: 11px;
+    color: #8F9CAE;
+}
+
+.mini-pill-blue {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #060608;
+    background: #4EA8FF;
+    padding: 3px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+}
+
+.mini-price {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #8F9CAE;
+    white-space: nowrap;
+}
+
+/* Мини-сравнение цен во 2-й карточке */
+.mini-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.mini-compare-col {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.mini-compare-col--blue {
+    background: rgba(78, 168, 255, 0.08);
+    border-color: rgba(78, 168, 255, 0.25);
+}
+
+.mini-compare-col span {
+    display: block;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    color: #8F9CAE;
+    margin-bottom: 2px;
+}
+
+.mini-compare-col del {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.mini-compare-col strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.mini-ui-note {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #8F9CAE;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Статус в 3-й карточке */
+.mini-status-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #4EA8FF;
+    padding: 4px 6px;
+}
+
+.mini-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4EA8FF;
+    box-shadow: 0 0 8px #4EA8FF;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+    .hiw-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .hiw-container {
+        padding: 0 20px;
+    }
+    .hiw-steps-main-title {
+        font-size: 32px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   БЛОК 4: FAQ (Плавный Bento-аккордеон в едином стиле District)
+   ========================================================================== */
+.hiw-faq {
+    padding: 90px 0 100px;
+    background-color: var(--bg-main, #060608);
+    font-family: var(--font-main, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.faq-bento-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 56px;
+    align-items: start;
+}
+
+/* Левая колонка */
+.faq-bento-side {
+    text-align: left;
+}
+
+.faq-main-title {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin: 0 0 16px;
+}
+
+.faq-main-title span {
+    color: #8F9CAE;
+}
+
+.faq-main-subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    margin: 0 0 28px;
+    max-width: 390px;
+}
+
+.faq-support-card {
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.78) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+}
+
+.faq-support-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #4EA8FF;
+    margin-bottom: 12px;
+}
+
+.faq-support-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4EA8FF;
+    box-shadow: 0 0 8px #4EA8FF;
+}
+
+.faq-support-heading {
+    font-size: 17px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 8px;
+}
+
+.faq-support-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #8F9CAE;
+    margin: 0 0 18px;
+}
+
+.faq-support-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 18px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.faq-support-btn:hover {
+    color: #060608;
+    background: #4EA8FF;
+    border-color: #4EA8FF;
+}
+
+/* Правая колонка: Аккордеон */
+.faq-accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-bento-item {
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.78) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    transition: border-color 0.25s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.faq-bento-item:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.faq-bento-item.is-open {
+    border-color: rgba(78, 168, 255, 0.38);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45),
+                0 0 24px rgba(78, 168, 255, 0.08);
+}
+
+.faq-bento-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 600;
+    text-align: left;
+    color: #FFFFFF;
+}
+
+/* Сам квадрат остается на месте, вращается только SVG внутри */
+.faq-toggle-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: rgba(78, 168, 255, 0.06);
+    border: 1px solid rgba(78, 168, 255, 0.18);
+    color: #4EA8FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.faq-toggle-icon svg {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-bento-item.is-open .faq-toggle-icon {
+    background: #4EA8FF;
+    border-color: #4EA8FF;
+    color: #060608;
+}
+
+.faq-bento-item.is-open .faq-toggle-icon svg {
+    transform: rotate(45deg);
+}
+
+/* Плавное раскрытие ответа через CSS Grid */
+.faq-bento-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-bento-item.is-open .faq-bento-collapse {
+    grid-template-rows: 1fr;
+}
+
+.faq-bento-collapse-inner {
+    overflow: hidden;
+}
+
+.faq-bento-answer {
+    padding: 0 24px 22px;
+}
+
+.faq-bento-answer p {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    margin: 0;
+}
+
+/* Адаптив */
+@media (max-width: 960px) {
+    .faq-bento-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .faq-main-subtitle {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .faq-main-title {
+        font-size: 32px;
+    }
+    .faq-bento-question {
+        padding: 18px 20px;
+        font-size: 15.5px;
+    }
+    .faq-bento-answer {
+        padding: 0 20px 18px;
+    }
+}
+
+/* ==========================================================================
+   БЛОК 5: ФИНАЛЬНЫЙ CTA (Чистый стиль District)
+   ========================================================================== */
+.hiw-cta {
+    padding: 40px 0 120px;
+    background-color: var(--bg-main, #060608);
+    font-family: var(--font-main, 'Inter', sans-serif);
+}
+
+.hiw-cta-box {
+    position: relative;
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.7) 0%, rgba(11, 12, 16, 0.88) 100%);
+    border: 1px solid rgba(78, 168, 255, 0.22);
+    border-radius: 20px;
+    padding: 64px 40px;
+    text-align: center;
+    overflow: hidden;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+}
+
+.hiw-cta-glow {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 760px;
+    height: 360px;
+    background: radial-gradient(ellipse at center, rgba(78, 168, 255, 0.14) 0%, rgba(6, 6, 8, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hiw-cta-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hiw-cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8F9CAE;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+}
+
+.hiw-cta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4EA8FF;
+    box-shadow: 0 0 8px #4EA8FF;
+}
+
+.hiw-cta-title {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+}
+
+.hiw-cta-title span {
+    color: #8F9CAE;
+}
+
+.hiw-cta-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    max-width: 560px;
+    margin: 0 auto 36px;
+}
+
+.hiw-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ ДЕСКТОПЫ (от 1400px)
+   Больше воздуха и масштаба
+   ========================================================================== */
+@media (min-width: 1400px) {
+    .hiw-cta {
+        padding: 60px 0 140px;
+    }
+
+    .hiw-cta-box {
+        padding: 80px 56px;
+        border-radius: 24px;
+    }
+
+    .hiw-cta-glow {
+        width: 900px;
+        height: 420px;
+        top: -140px;
+    }
+
+    .hiw-cta-badge {
+        font-size: 13px;
+        padding: 7px 16px;
+        margin-bottom: 26px;
+    }
+
+    .hiw-cta-title {
+        font-size: 46px;
+        margin-bottom: 20px;
+    }
+
+    .hiw-cta-desc {
+        font-size: 17px;
+        max-width: 640px;
+        margin-bottom: 44px;
+    }
+
+    .hiw-cta-actions {
+        gap: 18px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ В ЛАНДШАФТЕ / МАЛЕНЬКИЕ ДЕСКТОПЫ (992px - 1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+    .hiw-cta {
+        padding: 40px 0 100px;
+    }
+
+    .hiw-cta-box {
+        padding: 56px 36px;
+    }
+
+    .hiw-cta-glow {
+        width: 680px;
+        height: 320px;
+    }
+
+    .hiw-cta-title {
+        font-size: 36px;
+    }
+
+    .hiw-cta-desc {
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ (768px - 991px)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .hiw-cta {
+        padding: 32px 0 80px;
+    }
+
+    .hiw-cta-box {
+        padding: 48px 32px;
+        border-radius: 18px;
+    }
+
+    .hiw-cta-glow {
+        width: 600px;
+        height: 280px;
+        top: -100px;
+    }
+
+    .hiw-cta-badge {
+        font-size: 11.5px;
+        padding: 5px 12px;
+        margin-bottom: 20px;
+    }
+
+    .hiw-cta-title {
+        font-size: 32px;
+        margin-bottom: 14px;
+    }
+
+    .hiw-cta-desc {
+        font-size: 15px;
+        line-height: 1.55;
+        max-width: 520px;
+        margin-bottom: 32px;
+    }
+
+    .hiw-cta-actions {
+        gap: 12px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ МОБИЛЬНЫЕ (576px - 767px)
+   Кнопки остаются в ряд, но не растягиваются
+   ========================================================================== */
+@media (max-width: 767px) {
+    .hiw-cta {
+        padding: 24px 0 70px;
+    }
+
+    .hiw-cta-box {
+        padding: 40px 24px;
+        border-radius: 16px;
+    }
+
+    .hiw-cta-glow {
+        width: 500px;
+        height: 240px;
+        top: -80px;
+    }
+
+    .hiw-cta-badge {
+        font-size: 11px;
+        padding: 5px 11px;
+        margin-bottom: 18px;
+    }
+
+    .hiw-cta-title {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .hiw-cta-desc {
+        font-size: 14px;
+        line-height: 1.55;
+        max-width: 480px;
+        margin-bottom: 28px;
+    }
+
+    .hiw-cta-actions {
+        gap: 10px;
+    }
+
+    /* Кнопки остаются в ряд, но с ограниченной шириной */
+    .hiw-cta-actions a {
+        max-width: 280px;
+        padding: 13px 24px;
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: МОБИЛЬНЫЕ УСТРОЙСТВА (до 575px)
+   Кнопки в колонку, центрированы, не растягиваются
+   ========================================================================== */
+@media (max-width: 575px) {
+    .hiw-cta {
+        padding: 20px 0 60px;
+    }
+
+    .hiw-cta-box {
+        padding: 36px 20px;
+        border-radius: 16px;
+    }
+
+    .hiw-cta-glow {
+        width: 400px;
+        height: 200px;
+        top: -70px;
+    }
+
+    .hiw-cta-badge {
+        font-size: 11px;
+        padding: 5px 10px;
+        margin-bottom: 16px;
+    }
+
+    .hiw-cta-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .hiw-cta-title {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    .hiw-cta-desc {
+        font-size: 14px;
+        line-height: 1.55;
+        margin-bottom: 24px;
+    }
+
+    .hiw-cta-actions {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+    }
+
+    /* Кнопки в колонку, центрированы, с ограниченной шириной */
+    .hiw-cta-actions a {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        justify-content: center;
+        padding: 14px 22px;
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ОЧЕНЬ УЗКИЕ ЭКРАНЫ (до 400px)
+   iPhone SE и подобные
+   ========================================================================== */
+@media (max-width: 400px) {
+    .hiw-cta {
+        padding: 16px 0 52px;
+    }
+
+    .hiw-cta-box {
+        padding: 32px 16px;
+        border-radius: 14px;
+    }
+
+    .hiw-cta-glow {
+        width: 320px;
+        height: 180px;
+        top: -60px;
+    }
+
+    .hiw-cta-badge {
+        font-size: 10px;
+        padding: 4px 9px;
+        margin-bottom: 14px;
+    }
+
+    .hiw-cta-title {
+        font-size: 23px;
+        margin-bottom: 10px;
+    }
+
+    .hiw-cta-desc {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 22px;
+    }
+
+    .hiw-cta-actions {
+        gap: 8px;
+    }
+
+    .hiw-cta-actions a {
+        max-width: 280px;
+        padding: 13px 20px;
+        font-size: 13.5px;
+    }
+}

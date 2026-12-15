@@ -1,0 +1,1292 @@
+/* ==========================================================================
+   PRICING PAGE STYLES — DISTRICT (Единый стиль с главной и внутренними хабами)
+   ========================================================================== */
+:root {
+    --bg-main: #060608;
+    --bg-card: rgba(14, 15, 20, 0.45);
+    --accent-blue: #4EA8FF;
+    --accent-blue-hover: #2F8FFF;
+    --text-primary: #FFFFFF;
+    --text-secondary: #8F9CAE;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main, #060608);
+    color: var(--text-primary, #FFFFFF);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+.pricing-main {
+    position: relative;
+    width: 100%;
+    max-width: 1300px; /* Если в шапке контейнер 1300px без отступов, контент встанет ровно по её краям */
+    margin: 0 auto;
+    padding: 110px 24px 110px; /* Уменьшаем боковые отступы с 48px до 24px (как в шапке) */
+    box-sizing: border-box;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+}
+
+/* Мягкое верхнее свечение как на других страницах */
+.pricing-main::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 440px;
+    background: radial-gradient(ellipse at center, rgba(78, 168, 255, 0.12) 0%, rgba(6, 6, 8, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+/* ==========================================================================
+   1. HERO SECTION
+   ========================================================================== */
+.pricing-hero {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 990px;
+    margin: 0 auto 48px;
+    padding-top: 110px;   /* ← вот это добавь */
+}
+
+.pricing-title {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin: 0 0 20px;
+}
+
+.pricing-title span {
+    color: #8F9CAE;
+}
+
+.pricing-subtitle {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    max-width: 660px;
+    margin: 0 auto 28px;
+    font-weight: 400;
+}
+
+.pricing-trust-bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 7px 14px;
+    border-radius: 100px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.trust-pill svg {
+    color: #4EA8FF;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   2. СЕТКА ОСНОВНЫХ ТАРИФОВ (4 КАРТОЧКИ В ЕДИНОМ BENTO-СТИЛЕ)
+   ========================================================================== */
+.pricing-cards-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 90px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.plan-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.78) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease,
+                box-shadow 0.35s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(78, 168, 255, 0.45);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+                0 0 28px rgba(78, 168, 255, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Выделенный тариф: Global Nomad */
+.plan-card.featured {
+    background: linear-gradient(180deg, rgba(22, 29, 44, 0.85) 0%, rgba(12, 14, 21, 0.92) 100%);
+    border: 1px solid rgba(78, 168, 255, 0.42);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65),
+                0 0 36px rgba(78, 168, 255, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.plan-card.featured:hover {
+    border-color: #4EA8FF;
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.7),
+                0 0 42px rgba(78, 168, 255, 0.22);
+}
+
+/* Верхняя строка с тегом и бейджем «Хит продаж» */
+.plan-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 24px;
+    margin-bottom: 14px;
+}
+
+.plan-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #4EA8FF;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.plan-popular-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #060608;
+    background: #4EA8FF;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    box-shadow: 0 0 14px rgba(78, 168, 255, 0.4);
+}
+
+.plan-name {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 10px;
+}
+
+.plan-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #8F9CAE;
+    margin: 0 0 20px;
+    height: 62px;
+}
+
+.plan-price-box {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.plan-price {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+}
+
+.plan-period {
+    font-size: 13px;
+    color: #8F9CAE;
+}
+
+/* Список преимуществ внутри карточки */
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1;
+}
+
+.feature-item {
+    position: relative;
+    padding-left: 22px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.feature-item strong {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.feature-item::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #4EA8FF;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.feature-item.disabled {
+    color: rgba(143, 156, 174, 0.55);
+}
+
+.feature-item.disabled::before {
+    content: "—";
+    color: rgba(143, 156, 174, 0.45);
+}
+
+/* Фирменные овальные кнопки в едином стиле сайта */
+.btn-plan-primary,
+.btn-plan-secondary {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 100px;
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn-plan-primary {
+    background: #4EA8FF;
+    color: #060608;
+    border: none;
+    box-shadow: 0 6px 20px rgba(78, 168, 255, 0.25);
+}
+
+.btn-plan-primary:hover {
+    background: #2F8FFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(78, 168, 255, 0.4);
+}
+
+.btn-plan-secondary {
+    background: rgba(255, 255, 255, 0.03);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-weight: 500;
+}
+
+.btn-plan-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ ДЕСКТОПЫ (от 1400px)
+   Больше воздуха и масштаба
+   ========================================================================== */
+@media (min-width: 1400px) {
+    .pricing-main {
+        max-width: 1400px;
+        padding: 130px 56px 130px;
+    }
+
+    .pricing-main::before {
+        width: 1100px;
+        height: 500px;
+        top: -140px;
+    }
+
+    .pricing-hero {
+        margin-bottom: 56px;
+    }
+
+    .pricing-title {
+        font-size: 56px;
+        margin-bottom: 24px;
+    }
+
+    .pricing-subtitle {
+        font-size: 18px;
+        max-width: 720px;
+        margin-bottom: 32px;
+    }
+
+    .trust-pill {
+        font-size: 13px;
+        padding: 8px 16px;
+    }
+
+    .pricing-cards-section {
+        margin-bottom: 110px;
+    }
+
+    .pricing-grid {
+        gap: 24px;
+    }
+
+    .plan-card {
+        padding: 32px 28px;
+        border-radius: 20px;
+    }
+
+    .plan-name {
+        font-size: 26px;
+    }
+
+    .plan-desc {
+        font-size: 14.5px;
+        margin-bottom: 24px;
+    }
+
+    .plan-price {
+        font-size: 40px;
+    }
+
+    .plan-features {
+        gap: 14px;
+        margin-bottom: 32px;
+    }
+
+    .feature-item {
+        font-size: 14.5px;
+    }
+
+    .btn-plan-primary,
+    .btn-plan-secondary {
+        padding: 16px 24px;
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ В ЛАНДШАФТЕ / МАЛЕНЬКИЕ ДЕСКТОПЫ (992px - 1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+    .pricing-main {
+        padding: 100px 32px 100px;
+    }
+
+    .pricing-hero {
+        margin-bottom: 44px;
+    }
+
+    .pricing-title {
+        font-size: 42px;
+    }
+
+    .pricing-subtitle {
+        font-size: 15px;
+    }
+
+    .pricing-cards-section {
+        margin-bottom: 80px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+
+    .plan-card {
+        padding: 24px 22px;
+    }
+
+    .plan-name {
+        font-size: 21px;
+    }
+
+    .plan-desc {
+        font-size: 13px;
+        height: 56px;
+    }
+
+    .plan-price {
+        font-size: 32px;
+    }
+
+    .feature-item {
+        font-size: 13px;
+    }
+
+    .btn-plan-primary,
+    .btn-plan-secondary {
+        padding: 13px 18px;
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ПЛАНШЕТЫ (768px - 991px)
+   Сетка 2x2
+   ========================================================================== */
+@media (max-width: 991px) {
+    .pricing-main {
+        padding: 90px 28px 90px;
+    }
+
+    .pricing-main::before {
+        width: 800px;
+        height: 380px;
+        top: -100px;
+    }
+
+    .pricing-hero {
+        margin-bottom: 40px;
+    }
+
+    .pricing-title {
+        font-size: 36px;
+        margin-bottom: 18px;
+    }
+
+    .pricing-subtitle {
+        font-size: 15px;
+        margin-bottom: 26px;
+    }
+
+    .trust-pill {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    .pricing-cards-section {
+        margin-bottom: 70px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .plan-card {
+        padding: 24px 22px;
+        border-radius: 16px;
+    }
+
+    .plan-top-row {
+        margin-bottom: 12px;
+    }
+
+    .plan-tag {
+        font-size: 10.5px;
+    }
+
+    .plan-popular-badge {
+        font-size: 10.5px;
+        padding: 3px 9px;
+    }
+
+    .plan-name {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .plan-desc {
+        font-size: 13px;
+        height: 54px;
+        margin-bottom: 18px;
+    }
+
+    .plan-price-box {
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+    }
+
+    .plan-price {
+        font-size: 30px;
+    }
+
+    .plan-period {
+        font-size: 12px;
+    }
+
+    .plan-features {
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .feature-item {
+        font-size: 13px;
+        padding-left: 20px;
+    }
+
+    .feature-item::before {
+        font-size: 12px;
+    }
+
+    .btn-plan-primary,
+    .btn-plan-secondary {
+        padding: 13px 18px;
+        font-size: 13.5px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: БОЛЬШИЕ МОБИЛЬНЫЕ (576px - 767px)
+   Сетка 2x2, компактные карточки
+   ========================================================================== */
+@media (max-width: 767px) {
+    .pricing-main {
+        padding: 80px 24px 80px;
+    }
+
+    .pricing-main::before {
+        width: 640px;
+        height: 320px;
+        top: -80px;
+    }
+
+    .pricing-hero {
+        margin-bottom: 36px;
+    }
+
+    .pricing-title {
+        font-size: 30px;
+        margin-bottom: 16px;
+    }
+
+    .pricing-subtitle {
+        font-size: 14px;
+        line-height: 1.55;
+        margin-bottom: 24px;
+    }
+
+    .pricing-cards-section {
+        margin-bottom: 60px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .plan-card {
+        padding: 20px 18px;
+        border-radius: 14px;
+    }
+
+    .plan-top-row {
+        margin-bottom: 10px;
+        height: 22px;
+    }
+
+    .plan-tag {
+        font-size: 10px;
+    }
+
+    .plan-popular-badge {
+        font-size: 10px;
+        padding: 2px 8px;
+    }
+
+    .plan-name {
+        font-size: 18px;
+        margin-bottom: 7px;
+    }
+
+    .plan-desc {
+        font-size: 12.5px;
+        height: 50px;
+        margin-bottom: 16px;
+    }
+
+    .plan-price-box {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .plan-price {
+        font-size: 28px;
+    }
+
+    .plan-features {
+        gap: 9px;
+        margin-bottom: 20px;
+    }
+
+    .feature-item {
+        font-size: 12.5px;
+        padding-left: 18px;
+    }
+
+    .feature-item::before {
+        font-size: 11px;
+    }
+
+    .btn-plan-primary,
+    .btn-plan-secondary {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+
+    /* Отключаем подлёт на тач-устройствах */
+    .plan-card:hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: МОБИЛЬНЫЕ УСТРОЙСТВА (до 575px)
+   Сетка в 1 колонку, кнопки с ограниченной шириной
+   ========================================================================== */
+@media (max-width: 575px) {
+    .pricing-main {
+        padding: 70px 20px 70px;
+    }
+
+    .pricing-main::before {
+        width: 480px;
+        height: 260px;
+        top: -70px;
+    }
+
+    .pricing-hero {
+        margin-bottom: 32px;
+    }
+
+    .pricing-title {
+        font-size: 28px;
+        margin-bottom: 14px;
+    }
+
+    .pricing-subtitle {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .pricing-cards-section {
+        margin-bottom: 52px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .plan-card {
+        padding: 22px 20px;
+        border-radius: 14px;
+    }
+
+    .plan-name {
+        font-size: 20px;
+    }
+
+    .plan-desc {
+        font-size: 13px;
+        height: auto;
+        min-height: 48px;
+    }
+
+    .plan-price {
+        font-size: 32px;
+    }
+
+    .feature-item {
+        font-size: 13px;
+    }
+
+    .btn-plan-primary,
+    .btn-plan-secondary {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        padding: 14px 22px;
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ: ОЧЕНЬ УЗКИЕ ЭКРАНЫ (до 400px)
+   iPhone SE и подобные
+   ========================================================================== */
+@media (max-width: 400px) {
+    .pricing-main {
+        padding: 60px 16px 60px;
+    }
+
+    .pricing-main::before {
+        width: 380px;
+        height: 220px;
+        top: -60px;
+    }
+
+    .pricing-hero {
+        margin-bottom: 28px;
+    }
+
+    .pricing-title {
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+
+    .pricing-subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .trust-pill {
+        font-size: 11px;
+        padding: 5px 10px;
+        gap: 5px;
+    }
+
+    .pricing-cards-section {
+        margin-bottom: 44px;
+    }
+
+    .pricing-grid {
+        gap: 12px;
+    }
+
+    .plan-card {
+        padding: 20px 18px;
+        border-radius: 12px;
+    }
+
+    .plan-top-row {
+        margin-bottom: 9px;
+    }
+
+    .plan-tag {
+        font-size: 9.5px;
+    }
+
+    .plan-popular-badge {
+        font-size: 9.5px;
+        padding: 2px 7px;
+    }
+
+    .plan-name {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    .plan-desc {
+        font-size: 12.5px;
+        margin-bottom: 14px;
+    }
+
+    .plan-price-box {
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+    }
+
+    .plan-price {
+        font-size: 28px;
+    }
+
+    .plan-features {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .feature-item {
+        font-size: 12.5px;
+        padding-left: 17px;
+    }
+
+    .btn-plan-primary,
+    .btn-plan-secondary {
+        max-width: 280px;
+        padding: 13px 20px;
+        font-size: 13.5px;
+    }
+}
+/* ==========================================================================
+   4. БЛОК ГАРАНТИЙ (Единая стеклянная панель вместо тяжелых карточек)
+   ========================================================================== */
+.guarantees-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 100px;
+}
+
+.guarantees-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: rgba(14, 15, 20, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    overflow: hidden;
+}
+
+.guarantee-col {
+    padding: 28px 32px;
+    text-align: left;
+    position: relative;
+    transition: background-color 0.25s ease;
+}
+
+/* Тонкие вертикальные разделители между колонками */
+.guarantee-col:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.guarantee-col:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.guarantee-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.guarantee-head svg {
+    color: #4EA8FF;
+    flex-shrink: 0;
+}
+
+.guarantee-head h3 {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.guarantee-col p {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #8F9CAE;
+    margin: 0;
+}
+
+/* Адаптив под мобильные экраны */
+@media (max-width: 960px) {
+    .guarantees-strip {
+        grid-template-columns: 1fr;
+    }
+    .guarantee-col {
+        padding: 22px 24px;
+    }
+    .guarantee-col:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+}
+/* ==========================================================================
+   5. ЧАСТЫЕ ВОПРОСЫ (FAQ — Приводим <details> к виду кнопок с "Как это работает")
+   ========================================================================== */
+.faq-section {
+    position: relative;
+    z-index: 2;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+.pricing-faq-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.pricing-faq-side {
+    text-align: left;
+}
+
+.pricing-faq-title {
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    margin: 0 0 16px;
+    max-width: 660px;
+}
+
+.pricing-faq-title span {
+    color: #8F9CAE;
+}
+
+.pricing-faq-subtitle {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    margin: 0 0 28px;
+    max-width: 380px;
+}
+
+.pricing-faq-support {
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.78) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 22px 24px;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+}
+
+.faq-support-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4EA8FF;
+    margin-bottom: 10px;
+}
+
+.faq-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4EA8FF;
+    box-shadow: 0 0 8px #4EA8FF;
+}
+
+.pricing-faq-support p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #8F9CAE;
+    margin: 0 0 16px;
+}
+
+.faq-support-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.faq-support-btn:hover {
+    color: #4EA8FF;
+}
+
+/* Список вопросов */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+/* Сама карточка (убираем резкое появление) */
+.faq-item {
+    background: linear-gradient(180deg, rgba(20, 22, 30, 0.65) 0%, rgba(12, 13, 18, 0.78) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    transition: border-color 0.25s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.faq-item[open] {
+    border-color: rgba(78, 168, 255, 0.38);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45),
+                0 0 24px rgba(78, 168, 255, 0.08);
+}
+
+/* Сам вопрос (Summary) — убираем стандартную стрелочку браузера */
+.faq-question {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #FFFFFF;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    user-select: none;
+    padding: 20px 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+/* Квадратик с плюсом (стилизуем именно .faq-plus-box, который у тебя в HTML) */
+.faq-plus-box {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: rgba(78, 168, 255, 0.06);
+    border: 1px solid rgba(78, 168, 255, 0.18);
+    color: #4EA8FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.faq-plus-box svg {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Поворот плюса при открытии */
+.faq-item[open] .faq-plus-box {
+    background: #4EA8FF;
+    border-color: #4EA8FF;
+    color: #060608;
+}
+
+.faq-item[open] .faq-plus-box svg {
+    transform: rotate(45deg);
+}
+
+/* Ответ */
+.faq-answer {
+    padding: 0 24px 22px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    /* Добавляем плавность при открытии */
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+  МАГИЯ ПЛАВНОГО ОТКРЫТИЯ 
+*/
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    opacity: 0;
+    overflow: hidden;
+    
+    /* Отступы для текста внутри */
+    padding: 0 24px; 
+}
+
+/* Когда карточка открыта (через класс is-open, который ставит JS) */
+.faq-item.is-open .faq-answer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    padding-bottom: 22px; /* Появляется отступ снизу */
+}
+
+/* Внутренняя обертка для текста */
+.faq-answer > * {
+    overflow: hidden;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #8F9CAE;
+    margin: 0;
+}
+/* ==========================================================================
+   6. МОДАЛЬНЫЕ ОКНА (Премиальное стекло в стилистике District)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 6, 8, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(180deg, rgba(22, 25, 35, 0.92) 0%, rgba(11, 12, 17, 0.96) 100%);
+    border: 1px solid rgba(78, 168, 255, 0.28);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.75),
+                0 0 36px rgba(78, 168, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    font-family: var(--font-main, 'Inter', sans-serif);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #8F9CAE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4EA8FF;
+    background: rgba(78, 168, 255, 0.08);
+    border: 1px solid rgba(78, 168, 255, 0.22);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+}
+
+.modal-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4EA8FF;
+    box-shadow: 0 0 8px #4EA8FF;
+}
+
+.modal-box h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 10px;
+}
+
+.modal-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #8F9CAE;
+    margin: 0 0 24px;
+}
+
+.checkout-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.key-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.key-form input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.key-form input::placeholder {
+    color: rgba(143, 156, 174, 0.45);
+}
+
+.key-form input:focus {
+    outline: none;
+    border-color: #4EA8FF;
+    box-shadow: 0 0 0 3px rgba(78, 168, 255, 0.15);
+}
+
+.status-msg {
+    font-size: 13px;
+    text-align: center;
+    color: #4EA8FF;
+    margin: 12px 0 0;
+    min-height: 18px;
+}
+
+/* Адаптив */
+@media (max-width: 960px) {
+    .pricing-faq-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .pricing-faq-subtitle {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .pricing-faq-title {
+        font-size: 30px;
+    }
+    .modal-box {
+        padding: 24px 20px;
+    }
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Hub — Спортивная экосистема</title>
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Geist:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hub.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+</head>
+
+<body class="hub-page-body">
+
+    <header>
+        <div id="header-placeholder"></div>
+
+
+
+
+        
+<!-- Кнопка активации подписки -->
+<div class="activate-strip">
+    <button type="button" class="activate-strip-btn" onclick="openActivateModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+        <span>У меня есть District Passport</span>
+    </button>
+</div>
+    </header>
+
+
+    <!-- СЕКЦИЯ ГЕРОЯ -->
+    <section class="hub-hero-section">
+        <div class="hub-hero-container">
+            <span class="hub-badge-country" id="hubCountry" data-i18n="hub.country">ОАЭ</span>
+            <h1 class="hub-main-title" id="hubCityName" data-i18n="hub.cityLoading">Дубай</h1>
+            <p class="hub-hero-sub" id="hubCityDesc" data-i18n="hub.descLoading">Загрузка описания спортивной инфраструктуры хаба...</p>
+        </div>
+    </section>
+
+    <!-- ИНТЕРФЕЙС ФИЛЬТРАЦИИ -->
+<section class="filters-section">
+    <div class="filters-container">
+        
+        <div class="filters-primary-card">
+            <div class="search-sort-row">
+                <div class="search-box-wrapper">
+                    <span class="search-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+                    <input type="text" id="spotSearchInput" placeholder="Поиск зала, района или особенностей..." data-i18n-placeholder="hub.searchPlaceholder">
+                </div>
+
+                <div class="sort-box-wrapper">
+                    <label for="spotSortSelect" class="sr-only">Сортировка</label>
+                    <select id="spotSortSelect" class="spot-sort-select">
+                        <option value="default" data-i18n="hub.sortDefault">Рекомендуемые</option>
+                        <option value="rating-desc" data-i18n="hub.sortRating">Сначала высокий рейтинг</option>
+                        <option value="price-asc" data-i18n="hub.sortPriceAsc">Сначала дешевле</option>
+                        <option value="price-desc" data-i18n="hub.sortPriceDesc">Сначала дороже</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Переключатель видов спорта -->
+            <div class="sport-tabs-wrapper" id="sportTabs">
+                <button class="sport-tab active" data-sport="all">
+                    <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                    <span data-i18n="hub.sportAll">Все виды</span>
+                </button>
+
+                <button class="sport-tab" data-sport="gym">
+                    <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6.5 6.5v11"></path><path d="M17.5 6.5v11"></path><path d="M3.5 8.5v7"></path><path d="M20.5 8.5v7"></path><path d="M6.5 12h11"></path><path d="M2 12h1.5"></path><path d="M20.5 12H22"></path>
+                    </svg>
+                    <span data-i18n="hub.sportGym">Фитнес-залы</span>
+                </button>
+
+                <button class="sport-tab" data-sport="padel">
+                    <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 3.5c3.2 0 5.5 2.3 5.5 5.5 0 3.4-2.8 6-6.2 6-1.5 0-2.8-.5-3.8-1.4L5.5 18.1a1.6 1.6 0 0 1-2.3-2.3l4.5-4.5c-.9-1-1.4-2.3-1.4-3.8 0-3.4 2.6-6.2 6-6.2h2.2z"></path>
+                        <circle cx="12.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
+                        <circle cx="15.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
+                        <circle cx="12.5" cy="10.5" r="0.6" fill="currentColor" stroke="none"></circle>
+                        <circle cx="15.5" cy="10.5" r="0.6" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span data-i18n="hub.sportPadel">Падел</span>
+                </button>
+
+                <button class="sport-tab" data-sport="tennis">
+                    <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8"></path>
+                        <path d="M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"></path>
+                    </svg>
+                    <span data-i18n="hub.sportTennis">Большой теннис</span>
+                </button>
+
+                <button class="sport-tab" data-sport="running">
+                    <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="15" cy="4.5" r="2"></circle>
+                        <path d="M9 10.5l3-2 3.5 2.5 3-1"></path>
+                        <path d="M12 8.5l-2.5 5 3.5 2.5 1 4.5"></path>
+                        <path d="M9.5 13.5L6 16.5l-2-.5"></path>
+                    </svg>
+                    <span data-i18n="hub.sportRunning">Бег</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ -->
+        <div class="filters-secondary-area">
+            <div class="quick-tags-bar">
+                <div class="quick-tags-left">
+                    <div class="quick-tags-list" id="quickTagsFilter">
+                        <!-- JS -->
+                    </div>
+
+                    <div class="quick-tags-actions">
+                        <button type="button" class="all-filters-trigger" id="toggleAllFiltersBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+                                <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+                                <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+                                <line x1="17" y1="16" x2="23" y2="16"></line>
+                            </svg>
+                            <span data-i18n="hub.allFilters">Все фильтры</span>
+                            <span class="active-filters-badge" id="activeFiltersBadge" style="display: none;">0</span>
+                        </button>
+                        <button type="button" class="filter-tag-pill tag-clear" id="clearTagFilters" style="display: none;" data-i18n="hub.reset">✕ Сбросить</button>
+                    </div>
+                </div>
+
+                <div class="results-counter-bar">
+                    <span id="spotsCountText" data-i18n="hub.spotsCount">Показано локаций: 0</span>
+                </div>
+            </div>
+
+            <div class="all-filters-panel" id="allFiltersPanel">
+                <div class="all-filters-grid" id="allFiltersCategories">
+                    <!-- JS -->
+                </div>
+                <div class="all-filters-footer">
+                    <button type="button" class="panel-reset-btn" id="drawerResetBtn" data-i18n="hub.resetFilters">Сбросить фильтры</button>
+                    <button type="button" class="panel-collapse-btn" id="closeAllFiltersBtn" data-i18n="hub.collapse">Свернуть ↑</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+    <!-- СЕТКА КАРТОЧЕК СПОРТИВНОЙ ИНФРАСТРУКТУРЫ -->
+    <main class="spots-grid-section">
+        
+        <!-- Подвкладки Велоспорта по центру над карточками -->
+        <div class="cycling-subtabs-wrapper" id="cyclingSubTabs" style="display: none; justify-content: center; gap: 10px; margin: 0 auto 24px auto; max-width: 1200px; padding: 0 20px; flex-wrap: wrap;">
+            <button type="button" class="cycling-subtab active" data-subtype="route" data-i18n="hub.cyclingRoutes">🗺️ Маршруты и трассы</button>
+            <button type="button" class="cycling-subtab" data-subtype="shop" data-i18n="hub.cyclingShops">🚲 Аренда и веломагазины</button>
+        </div>
+
+        <div class="spots-container" id="spotsGrid">
+            <!-- Заглушки при загрузке (JS их удалит, когда придут данные) -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+
+            <!-- Сюда JS сгенерирует карточки из hubsData -->
+        </div>
+
+    </main>
+
+
+
+<!-- МОДАЛЬНОЕ ОКНО ПЕЙВОЛЛА (4 тарифа) -->
+<div id="paywallOverlay" class="paywall-overlay">
+    <div class="paywall-card paywall-card--wide">
+        <div class="paywall-close" onclick="closePaywall()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</div>
+<div class="paywall-icon">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4EA8FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+    </svg>
+</div>
+        <h2>District Passport</h2>
+        <p class="paywall-subtitle">Выберите тариф, чтобы открыть все локации, контакты и лайфхаки.</p>
+
+        <div class="tariffs-grid">
+
+            <!-- City Guide -->
+            <div class="tariff-card">
+                <div class="tariff-name">City Guide</div>
+                <div class="tariff-price">$9 <span>/ разово на 14 дней</span></div>
+                <ul class="tariff-feats">
+                    <li>Полная база Дубая</li>
+                    <li>4 вида спорта</li>
+                    <li>Лайфхаки по ID и контрактам</li>
+                </ul>
+                <!-- ⚠️ вставь ссылку Tribute на City Guide -->
+                <button type="button" class="tariff-btn tariff-btn--ghost" onclick="goToTribute('https://tribute.to/ССЫЛКА_CITY_GUIDE')">Выбрать City Guide</button>
+            </div>
+
+            <!-- Vacation Match -->
+            <div class="tariff-card">
+                <div class="tariff-name">Vacation Match</div>
+                <div class="tariff-price">$29 <span>/ разово на 14 дней</span></div>
+                <ul class="tariff-feats">
+                    <li>Всё из City Guide</li>
+                    <li>1 ручной поиск напарника</li>
+                    <li>Связь с ассистентом в Telegram</li>
+                </ul>
+                <!-- ⚠️ вставь ссылку Tribute на Vacation Match -->
+                <button type="button" class="tariff-btn tariff-btn--ghost" onclick="goToTribute('https://tribute.to/ССЫЛКА_CITY_GUIDE')">Выбрать Vacation Match</button>
+            </div>
+
+            <!-- Dubai Resident (Хит) -->
+            <div class="tariff-card tariff-card--hit">
+                <span class="tariff-badge">Хит продаж</span>
+                <div class="tariff-name">Dubai Resident</div>
+                <div class="tariff-price">$39 <span>/ в месяц</span></div>
+                <ul class="tariff-feats">
+                    <li>Полный доступ к базе и лайфхакам</li>
+                    <li>2 поиска напарника в месяц</li>
+                    <li>Скидка 20% на консьержа</li>
+                </ul>
+                <!-- ⚠️ вставь ссылку Tribute на Dubai Resident -->
+                <button type="button" class="tariff-btn tariff-btn--ghost" onclick="goToTribute('https://tribute.to/ССЫЛКА_CITY_GUIDE')">Оформить Dubai Resident</button>
+            </div>
+
+            <!-- Annual Club -->
+            <div class="tariff-card">
+                <div class="tariff-name">Annual Club</div>
+                <div class="tariff-price">$299 <span>/ в год (~$24.9/мес)</span></div>
+                <ul class="tariff-feats">
+                    <li>Всё из Resident на 365 дней</li>
+                    <li>24 поиска напарника в год</li>
+                    <li>Умная заморозка + новые города</li>
+                </ul>
+                <!-- ⚠️ вставь ссылку Tribute на Annual Club -->
+                <button type="button" class="tariff-btn tariff-btn--ghost" onclick="goToTribute('https://tribute.to/ССЫЛКА_CITY_GUIDE')">Оформить на год</button>
+            </div>
+
+        </div>
+
+        <p class="paywall-secure">Безопасная оплата через Tribute · Отмена в любой момент</p>
+    </div>
+</div>
+    
+
+    
+    <!-- Сюда автоматически вставится футер -->
+    <div id="footer-placeholder"></div>
+
+
+
+
+
+    <!-- Кнопка активации подписки -->
+<div class="activate-strip">
+    <button type="button" class="activate-strip-btn" onclick="openActivateModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+        <span>У меня есть District Passport</span>
+    </button>
+</div>
+
+
+
+
+
+<!-- МОДАЛКА АКТИВАЦИИ ПОДПИСКИ -->
+<div id="activateModal" class="paywall-overlay">
+    <div class="paywall-card paywall-card--narrow">
+        <div class="paywall-close" onclick="closeActivateModal()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </div>
+        <div class="paywall-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4EA8FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+        </div>
+        <h2>Активация Passport</h2>
+        <p class="paywall-subtitle">Введите ваш Telegram ID, чтобы разблокировать локации.</p>
+
+        <div class="activate-field">
+            <label for="tgIdInput">Telegram ID</label>
+            <input type="text" id="tgIdInput" inputmode="numeric" placeholder="например, 123456789" autocomplete="off">
+            <span class="activate-hint">Не знаете ID? Напишите боту <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — он пришлёт ваш числовой ID.</span>
+        </div>
+
+        <div id="activateStatus" class="activate-status"></div>
+
+        <button type="button" class="btn-activate-passport" id="activateBtn" onclick="activatePassport()">Проверить и активировать</button>
+    </div>
+</div>
+
+
+
+    <!-- Подключаем логику хаба и шапку -->
+    <script src="js/hub.js"></script>
+    <script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+
+
+
+  <!-- ... твои остальные скрипты (script.js и т.д.) ... -->
+  
+  <script src="js/locales/ru.js"></script>
+  <script src="js/locales/en.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

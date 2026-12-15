@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- data-i18n для title добавим в скрипт (см. i18n.js ниже) -->
+    <title>District — Глобальный спортивный консьерж-сервис для экспатов</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ГЛАВНЫЙ ЭКРАН СТАРТАПА -->
+    <header class="hero-section">
+        <div class="video-bg-container">
+            <video class="video-bg" autoplay loop muted playsinline src="video/IMG_0373.MOV"></video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <div id="header-placeholder"></div>
+
+
+
+
+
+
+
+
+        <!-- Контент главного экрана -->
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="badge" data-i18n="hero.badge">Запуск в Дубае  •  Скоро другие города</span>
+               <h1 class="hero-title">
+    <span data-i18n="hero.title1">Спорт в Дубае</span><br>
+    <span data-i18n="hero.title2">без хаоса и спам-чатов</span>
+</h1>
+                <p class="hero-subtitle" data-i18n="hero.subtitle">Единая экосистема для экспатов и туристов. Находите проверенных партнеров своего уровня, бронируйте корты без Emirates ID и открывайте закрытые комьюнити.</p>
+            </div>
+        </div>
+
+        <div class="main-search-bar">
+            <!-- ПОЛЕ ГОРОДА -->
+            <div class="search-group">
+                <label data-i18n="search.cityLabel">Где тренируемся?</label>
+                <div class="hero-sport-select" id="heroCitySelect">
+                    <input type="text" id="mainCityInput" placeholder="Выбери город" autocomplete="off" data-i18n-placeholder="search.cityPlaceholder">
+                    
+                    <svg class="hero-select-arrow" id="cityArrowToggle" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+
+                    <div class="hero-dropdown" id="cityOptionsDropdown">
+                        <!-- АКТИВНЫЙ -->
+                        <div class="hero-dropdown-item" data-value="dubai">
+                            <span data-i18n="city.dubai">Дубай</span>
+                            <span class="city-region-tag" style="background: #3b82f6; color: white; border: none;" data-i18n="city.uae">ОАЭ</span>
+                        </div>
+                        
+                        <!-- БЛИЖНИЙ ВОСТОК И КАВКАЗ -->
+                        <div class="hero-dropdown-item is-disabled" data-value="abu-dhabi">
+                            <span data-i18n="city.abudhabi">Абу-Даби</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="riyadh">
+                            <span data-i18n="city.riyadh">Эр-Рияд</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="tbilisi">
+                            <span data-i18n="city.tbilisi">Тбилиси</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+
+                        <!-- ЕВРОПА -->
+                        <div class="hero-dropdown-item is-disabled" data-value="lisbon">
+                            <span data-i18n="city.lisbon">Лиссабон</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="barcelona">
+                            <span data-i18n="city.barcelona">Барселона</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="london">
+                            <span data-i18n="city.london">Лондон</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="milan">
+                            <span data-i18n="city.milan">Милан</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+
+                        <!-- АЗИЯ -->
+                        <div class="hero-dropdown-item is-disabled" data-value="bali">
+                            <span data-i18n="city.bali">Бали</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="phuket">
+                            <span data-i18n="city.phuket">Пхукет</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="bangkok">
+                            <span data-i18n="city.bangkok">Бангкок</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="tokyo">
+                            <span data-i18n="city.tokyo">Токио</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+
+                        <!-- АМЕРИКА -->
+                        <div class="hero-dropdown-item is-disabled" data-value="new-york">
+                            <span data-i18n="city.newyork">Нью-Йорк</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="miami">
+                            <span data-i18n="city.miami">Майами</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="mexico-city">
+                            <span data-i18n="city.mexico">Мехико</span>
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <!-- ПОЛЕ ВИДА СПОРТА -->
+            <div class="search-group">
+                <label data-i18n="search.sportLabel">Вид спорта</label>
+                <div class="hero-sport-select" id="heroSportSelect">
+                    <input type="hidden" id="mainSportSelect" value="">
+                    
+                    <div class="hero-sport-trigger">
+                        <span class="selected-text placeholder" data-i18n="search.sportPlaceholder">Выбери спорт</span>
+                        <svg class="hero-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+
+                    <div class="hero-dropdown" id="sportOptionsDropdown">
+                        <!-- АКТИВНЫЕ -->
+                        <div class="hero-dropdown-item" data-value="gym">
+                            <span data-i18n="sport.gym">🏋️‍♂️ Фитнес-зал</span>
+                        </div>
+                        <div class="hero-dropdown-item" data-value="padel">
+                            <span data-i18n="sport.padel">🎾 Падел</span>
+                        </div>
+                        <div class="hero-dropdown-item" data-value="tennis">
+                            <span data-i18n="sport.tennis">🥎 Теннис</span>
+                        </div>
+                        <div class="hero-dropdown-item" data-value="running">
+                            <span data-i18n="sport.running">🏃‍♂️ Бег</span>
+                        </div>
+
+                        <!-- НЕАКТИВНЫЕ (СКОРО) -->
+                        <div class="hero-dropdown-item is-disabled" data-value="squash">
+                            <span data-i18n="sport.squash">🎾 Сквош</span> 
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="swimming">
+                            <span data-i18n="sport.swimming">🏊‍♂️ Плавание</span> 
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="pilates">
+                            <span data-i18n="sport.pilates">🤸‍♀️ Пилатес</span> 
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="boxing">
+                            <span data-i18n="sport.boxing">🥊 Бокс</span> 
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="yoga">
+                            <span data-i18n="sport.yoga">🧘‍♀️ Йога</span> 
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                        <div class="hero-dropdown-item is-disabled" data-value="cycling">
+                            <span data-i18n="sport.cycling">🚴‍♂️ Велоспорт</span> 
+                            <span class="city-region-tag" data-i18n="city.soon">Скоро</span>
+                        </div>
+                    </div>
+                </div>
+            </div>   
+
+            <button type="button" class="btn-search" id="mainSearchBtn">
+                <svg class="search-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span data-i18n="search.btn">Найти локацию</span>
+            </button>
+        </div>
+    </header>
+
+
+
+
+    <!-- ================= БЛОК: ДЛЯ КОГО МЫ (AUDIENCE SECTION) ================= -->
+<section id="audience" class="audience" aria-labelledby="audience-title">
+    <div class="audience__container">
+        <div class="audience__grid">
+            
+            <!-- Ячейка 1: Текстовый заголовок -->
+            <div class="audience__info">
+                <h2 id="audience-title" class="audience__title">
+                    <span data-i18n="audience.title1">Создано для тех,</span> <br>
+                    <span data-i18n="audience.title2">кто</span> <span class="audience__title-gradient" data-i18n="audience.title3">всегда в движении</span>
+                </h2>
+                <p class="audience__subtitle" data-i18n="audience.subtitle">Неважно, прилетели вы на неделю или остались надолго. Мы поможем найти спорт и компанию в Дубае.</p>
+            </div>
+            
+            <!-- Ячейка 2 -->
+            <div class="audience__card card-audience">
+                <div class="card-audience__glow"></div>
+                <div class="card-audience__content">
+                    <div class="card-audience__icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-audience__title" data-i18n="audience.card1.title">В отпуске или командировке</h3>
+                    <p class="card-audience__description" data-i18n="audience.card1.desc">Не хочется терять форму на неделю? Получите доступ к кортам и залам по честным локальным ценам, без «туристического» тарифа.</p>
+                </div>
+            </div>
+
+            <!-- Ячейка 3 -->
+            <div class="audience__card card-audience">
+                <div class="card-audience__glow"></div>
+                <div class="card-audience__content">
+                    <div class="card-audience__icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-audience__title" data-i18n="audience.card2.title">Переехали надолго</h3>
+                    <p class="card-audience__description" data-i18n="audience.card2.desc">Вы только обустраиваетесь в Дубае и ищете компанию? Мы поможем найти людей со схожими интересами и уровнем игры с первого дня.</p>
+                </div>
+            </div>
+
+            <!-- Ячейка 4 -->
+            <div class="audience__card card-audience">
+                <div class="card-audience__glow"></div>
+                <div class="card-audience__content">
+                    <div class="card-audience__icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h3 class="card-audience__title" data-i18n="audience.card3.title">Работаете удаленно</h3>
+                    <p class="card-audience__description" data-i18n="audience.card3.desc">Устали сидеть в кафе с ноутбуком? Найдите напарника на утреннюю пробежку или вечерний падел, чтобы перезагрузиться после дедлайнов.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="concierge-section">
+    <div class="concierge-form-container">
+
+        <div class="form-header">
+            <h3 data-i18n="concierge.title">Оставьте заявку на ручной подбор напарника</h3>
+            <p data-i18n="concierge.subtitle">Нет времени сидеть в чатах? Мы найдем для вас игрока подходящего уровня в Дубае и обменяем контактами. <br> Обратите внимание: заявки принимаются минимум за 48 часов до игры.</p>
+        </div>
+        
+        <form class="concierge-form" id="pageConciergeForm">
+
+            <div class="form-row">
+                <div class="input-field">
+                    <label data-i18n="form.name">Ваше имя</label>
+                    <input type="text" name="name" required placeholder="Например, Александр" data-i18n-placeholder="form.namePlaceholder">
+                </div>
+                <div class="input-field">
+                    <label data-i18n="form.contact">Контактные данные</label>
+                    <input type="text" name="contact" required placeholder="Telegram @username или Телефон" data-i18n-placeholder="form.contactPlaceholder">
+                </div>
+            </div>
+            
+            <div class="form-row inputs-three">
+                <!-- СЕЛЕКТ: ГОРОД -->
+                <div class="select-field">
+                    <label data-i18n="form.city">Город</label>
+                    <div class="custom-select-container" id="page-select-city">
+                        <div class="custom-select-trigger"><span data-i18n="city.dubai">Дубай</span><div class="select-arrow"></div></div>
+                        <div class="custom-options">
+                            <div class="custom-option selected" data-value="dubai" data-i18n="city.dubai">Дубай</div>
+                            <div class="custom-option is-disabled" data-value="abu-dhabi"><span data-i18n="city.abudhabi">Абу-Даби</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="riyadh"><span data-i18n="city.riyadh">Эр-Рияд</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="tbilisi"><span data-i18n="city.tbilisi">Тбилиси</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="lisbon"><span data-i18n="city.lisbon">Лиссабон</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="barcelona"><span data-i18n="city.barcelona">Барселона</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="london"><span data-i18n="city.london">Лондон</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="milan"><span data-i18n="city.milan">Милан</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="bali"><span data-i18n="city.bali">Бали</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="phuket"><span data-i18n="city.phuket">Пхукет</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="bangkok"><span data-i18n="city.bangkok">Бангкок</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="tokyo"><span data-i18n="city.tokyo">Токио</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="new-york"><span data-i18n="city.newyork">Нью-Йорк</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="miami"><span data-i18n="city.miami">Майами</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                            <div class="custom-option is-disabled" data-value="mexico-city"><span data-i18n="city.mexico">Мехико</span> <span class="option-tag" data-i18n="city.soon">Скоро</span></div>
+                        </div>
+                        <input type="hidden" name="city" value="Дубай" required>
+                    </div>
+                </div>
+
+                <!-- СЕЛЕКТ: СПОРТ -->
+                <div class="select-field">
+                    <label data-i18n="form.sport">Вид спорта</label>
+                    <div class="custom-select-container" id="page-select-sport">
+                        <div class="custom-select-trigger"><span class="is-placeholder" data-i18n="form.sportPlaceholder">Выбери спорт</span><div class="select-arrow"></div></div>
+                        <div class="custom-options">
+                            <div class="custom-option" data-value="padel" data-i18n="sport.padel">Падел</div>
+                            <div class="custom-option" data-value="tennis" data-i18n="sport.tennis">Теннис</div>
+                        </div>
+                        <input type="hidden" name="sport" required>
+                    </div>
+                </div>
+
+                <!-- СЕЛЕКТ: УРОВЕНЬ ИГРЫ -->
+                <div class="select-field">
+                    <label data-i18n="form.level">Уровень игры</label>
+                    <div class="custom-select-container" id="page-select-level">
+                        <div class="custom-select-trigger"><span class="is-placeholder" data-i18n="form.levelPlaceholder">Твой уровень</span><div class="select-arrow"></div></div>
+                        <div class="custom-options">
+                            <div class="custom-option" data-value="beginner" data-i18n="form.level.beginner">Новичок (Учусь)</div>
+                            <div class="custom-option" data-value="middle" data-i18n="form.level.middle">Любитель (Играю)</div>
+                            <div class="custom-option" data-value="advanced" data-i18n="form.level.advanced">Продвинутый (Уверенно)</div>
+                            <div class="custom-option" data-value="pro" data-i18n="form.level.pro">Профи (Турниры)</div>
+                        </div>
+                        <input type="hidden" name="level" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК: ДАТА И ВРЕМЯ -->
+            <div class="form-row date-time-row">
+                <!-- Поле ДАТА -->
+                <div class="input-field date-field">
+                    <label for="pageModalDate"><span data-i18n="form.date">Дата игры</span> <span class="label-hint" data-i18n="form.dateHint">(от 48 часов)</span></label>
+                    <div class="date-input-wrapper" id="pageDatePickerTrigger">
+                        <input type="text" id="pageModalDate" name="date" placeholder="Выберите дату" readonly required class="custom-date-input" data-i18n-placeholder="form.datePlaceholder">
+                        <svg class="calendar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        
+                        <!-- Кастомный календарь для страницы -->
+                        <div class="custom-calendar-dropdown" id="pageCalendarDropdown">
+                            <div class="calendar-header">
+                                <button type="button" class="cal-nav-btn" id="pageCalPrevMonth">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                                </button>
+                                <span class="cal-month-year" id="pageCalMonthYear" data-i18n="form.calMonthYear">Декабрь 2026</span>
+                                <button type="button" class="cal-nav-btn" id="pageCalNextMonth">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                                </button>
+                            </div>
+                            <div class="calendar-weekdays">
+                                <span data-i18n="form.day.mon">Пн</span><span data-i18n="form.day.tue">Вт</span><span data-i18n="form.day.wed">Ср</span><span data-i18n="form.day.thu">Чт</span><span data-i18n="form.day.fri">Пт</span><span data-i18n="form.day.sat">Сб</span><span data-i18n="form.day.sun">Вс</span>
+                            </div>
+                            <div class="calendar-days" id="pageCalDaysGrid">
+                                <!-- Дни будут генерироваться через JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="pageModalDateRaw" name="date_raw">
+                </div>
+                <!-- Поле ВРЕМЯ -->
+                <div class="input-field time-field">
+                    <label data-i18n="form.time">Время игры</label>
+                    
+                    <div class="time-input-wrapper" id="pageTimePickerTrigger">
+                        <input type="text" id="pageModalTimeDisplay" placeholder="Выберите время" readonly required class="custom-time-input" data-i18n-placeholder="form.timePlaceholder">
+                        <svg class="clock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        
+                        <div class="custom-time-dropdown" id="pageCustomTimeDropdown">
+                            <div class="time-group">
+                                <span class="time-group-label" data-i18n="form.time.morning">Утро</span>
+                                <div class="time-slots-container">
+                                    <button type="button" class="time-slot" data-time="07:00">07:00</button>
+                                    <button type="button" class="time-slot" data-time="08:00">08:00</button>
+                                    <button type="button" class="time-slot" data-time="09:00">09:00</button>
+                                    <button type="button" class="time-slot" data-time="10:00">10:00</button>
+                                    <button type="button" class="time-slot" data-time="11:00">11:00</button>
+                                </div>
+                            </div>
+                            
+                            <div class="time-group">
+                                <span class="time-group-label" data-i18n="form.time.day">День</span>
+                                <div class="time-slots-container">
+                                    <button type="button" class="time-slot" data-time="12:00">12:00</button>
+                                    <button type="button" class="time-slot" data-time="13:00">13:00</button>
+                                    <button type="button" class="time-slot" data-time="14:00">14:00</button>
+                                    <button type="button" class="time-slot" data-time="15:00">15:00</button>
+                                    <button type="button" class="time-slot" data-time="16:00">16:00</button>
+                                </div>
+                            </div>
+
+                            <div class="time-group">
+                                <span class="time-group-label" data-i18n="form.time.evening">Вечер</span>
+                                <div class="time-slots-container">
+                                    <button type="button" class="time-slot" data-time="17:00">17:00</button>
+                                    <button type="button" class="time-slot" data-time="18:00">18:00</button>
+                                    <button type="button" class="time-slot" data-time="19:00">19:00</button>
+                                    <button type="button" class="time-slot" data-time="20:00">20:00</button>
+                                    <button type="button" class="time-slot" data-time="21:00">21:00</button>
+                                    <button type="button" class="time-slot" data-time="22:00">22:00</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="time" id="pageModalTime" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" data-i18n="form.submit">Отправить заявку на поиск партнера</button>
+        </form>
+    </div>
+</section>
+
+
+
+
+
+    <!-- Сюда автоматически вставится футер -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/script.js"></script>
+
+      <script src="js/header.js"></script>
+    <script src="js/footer.js"></script>
+
+  <!-- ... твои остальные скрипты (script.js и т.д.) ... -->
+  
+  <script src="js/locales/ru.js"></script>
+  <script src="js/locales/en.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

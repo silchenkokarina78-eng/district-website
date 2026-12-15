@@ -1,0 +1,980 @@
+/* ==========================================================================
+   ИЗОЛИРОВАННЫЕ СТИЛИ ДЛЯ ОБЩЕЙ ШАПКИ (БЕЗ ПРЫЖКОВ)
+   ========================================================================= */
+
+/* Жестко фиксируем шрифт и сброс отступов ТОЛЬКО для элементов шапки */
+.navbar, .navbar * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif; /* Единый шрифт для шапки на всех страницах */
+    -webkit-font-smoothing: antialiased;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(6, 6, 8, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    z-index: 100;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-decoration: none;
+    letter-spacing: -0.04em;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-link {
+    color: #8F9CAE; /* Мягкий графитовый оттенок */
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #4EA8FF; /* Благородный платиново-цезиевый голубой */
+}.btn-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #4EA8FF;
+    color: #060608;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 100px;
+    font-family: var(--font-main, 'Inter', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(78, 168, 255, 0.25);
+    transition: all 0.25s ease;
+}
+
+.btn-nav:hover {
+    background: #2F8FFF;
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 26px rgba(78, 168, 255, 0.4);
+}
+
+.btn-nav:active {
+    transform: translateY(0);
+}
+
+
+
+
+
+
+
+/* ==========================================================================
+   НОВЫЕ СТИЛИ ДЛЯ ПРАВОЙ ЧАСТИ И ПЕРЕКЛЮЧАТЕЛЯ
+   ========================================================================= */
+
+.nav-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Расстояние между переключателем и кнопкой */
+}
+
+/* Контейнер переключателя */
+.lang-switch {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05); /* Едва заметный фон */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 100px; /* Овальная форма, как у кнопки */
+    padding: 3px;
+}
+
+/* Сами кнопки RU / EN */
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: #8F9CAE; /* Как у обычных ссылок меню */
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+    color: #FFFFFF;
+}
+
+/* Активный язык (подсвечивается синим, как кнопка) */
+.lang-btn.active {
+    background: rgba(78, 168, 255, 0.15); /* Полупрозрачный синий */
+    color: #4EA8FF;
+}
+
+/* ==========================================================================
+   МОДАЛЬНОЕ ОКНО КОНСЬЕРЖА И ФОРМА (Единый стиль District для всех страниц)
+   ========================================================================== */
+.partner-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 6, 8, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    overflow-y: auto;
+    font-family: var(--font-main, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.partner-modal-overlay[hidden] {
+    display: none;
+}
+
+.partner-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    background: #0f1015;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-radius: 24px;
+    padding: 48px 56px;
+    text-align: left;
+    margin: auto;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.65);
+    box-sizing: border-box;
+}
+
+.partner-modal-close {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    background: none;
+    border: none;
+    color: #949aae;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 4px;
+}
+
+.partner-modal-close:hover {
+    color: #ffffff;
+}
+
+/* Шапка внутри модалки */
+.partner-modal-card .form-header {
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+.partner-modal-card .form-header h3 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    color: #ffffff;
+}
+
+.partner-modal-card .form-header p {
+    font-size: 15px;
+    color: #a0a5b5;
+    line-height: 1.6;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* Сетка полей */
+.partner-modal-card .form-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.partner-modal-card .inputs-three .input-field,
+.partner-modal-card .inputs-three .select-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.partner-modal-card .input-field,
+.partner-modal-card .select-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.partner-modal-card .input-field label,
+.partner-modal-card .select-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #949aae;
+    letter-spacing: 0.01em;
+}
+
+/* Текстовые инпуты */
+.partner-modal-card .input-field input {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    outline: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+.partner-modal-card .input-field input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.partner-modal-card .input-field input:hover {
+    border-color: rgba(78, 168, 255, 0.4);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.partner-modal-card .input-field input:focus {
+    border-color: #4ea8ff;
+    background: rgba(78, 168, 255, 0.04);
+    box-shadow: 0 0 0 4px rgba(78, 168, 255, 0.15);
+}
+
+/* Кастомные выпадающие списки */
+.partner-modal-card .custom-select-container {
+    position: relative;
+    width: 100%;
+    user-select: none;
+}
+
+.partner-modal-card .custom-select-trigger {
+    position: relative;
+    width: 100%;
+    padding: 16px 44px 16px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+.partner-modal-card .custom-select-trigger .is-placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.partner-modal-card .custom-select-container:hover .custom-select-trigger,
+.partner-modal-card .custom-select-container.open .custom-select-trigger {
+    border-color: #4ea8ff;
+    background: rgba(78, 168, 255, 0.05);
+}
+
+.partner-modal-card .select-arrow {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #949aae;
+    pointer-events: none;
+    transition: transform 0.2s ease, border-top-color 0.2s ease;
+}
+
+.partner-modal-card .custom-select-container.open .select-arrow {
+    border-top-color: #4ea8ff;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.partner-modal-card .custom-options {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #14161e;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: all 0.2s ease;
+    z-index: 50;
+}
+
+.partner-modal-card .custom-options::-webkit-scrollbar {
+    width: 5px;
+}
+
+.partner-modal-card .custom-options::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+.partner-modal-card .custom-select-container.open .custom-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.partner-modal-card .custom-option {
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.partner-modal-card .custom-option:hover:not(.is-disabled) {
+    background: rgba(78, 168, 255, 0.14);
+    color: #4ea8ff;
+}
+
+.partner-modal-card .custom-option.selected {
+    background: rgba(78, 168, 255, 0.2);
+    color: #4ea8ff;
+    font-weight: 600;
+}
+
+.partner-modal-card .custom-option.is-disabled {
+    color: rgba(255, 255, 255, 0.35);
+    cursor: not-allowed;
+}
+
+.partner-modal-card .option-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* Кнопка отправки */
+.partner-modal-card .btn-submit {
+    width: 100%;
+    background: #4ea8ff;
+    color: #0b0c10;
+    border: none;
+    padding: 18px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 12px;
+}
+
+.partner-modal-card .btn-submit:hover {
+    background: #6eb7ff;
+    box-shadow: 0 12px 30px rgba(78, 168, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+.partner-modal-card .btn-submit:active {
+    transform: translateY(1px);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .partner-modal-card {
+        padding: 32px 20px;
+    }
+    .partner-modal-card .form-row {
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+}
+
+
+
+
+
+/* Сетка для даты и времени */
+.date-time-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Чтобы на мобилках переносилось */
+}
+.date-field, .time-field {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Стилизация поля даты */
+.date-input-wrapper {
+    position: relative;
+    cursor: pointer;
+}.custom-date-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 14px 14px 14px 44px; /* Чуть больше отступ слева */
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.custom-date-input:focus {
+    border-color: var(--accent-blue, #4EA8FF);
+    background: rgba(255, 255, 255, 0.06);
+}
+.custom-date-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+.calendar-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+}
+
+/* Стилизация плиток времени */
+.time-slots-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.time-slot {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.time-slot:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+.time-slot.selected {
+    background: rgba(78, 168, 255, 0.15);
+    border-color: var(--accent-blue, #4EA8FF);
+    color: var(--accent-blue, #4EA8FF);
+    font-weight: 600;
+}
+
+/* Исправляем налезание иконки календаря */
+.custom-date-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    /* 48px слева гарантируют, что текст не залезет под иконку */
+    padding: 14px 14px 14px 48px !important; 
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+.custom-date-input:focus {
+    border-color: var(--accent-blue, #4EA8FF);
+    background: rgba(255, 255, 255, 0.06);
+}
+.custom-date-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.calendar-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    z-index: 2; /* Иконка поверх поля ввода */
+}
+
+/* =========================================
+   КАСТОМНЫЙ КАЛЕНДАРЬ
+   ========================================= */
+.date-input-wrapper {
+    position: relative;
+    cursor: pointer;
+    display: block;
+}
+
+.custom-calendar-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 280px;
+    background: #111114;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    display: none; /* Скрыт по умолчанию */
+}
+.custom-calendar-dropdown.open {
+    display: block;
+    animation: fadeInDown 0.2s ease;
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.cal-month-year {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: capitalize;
+}
+.cal-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.cal-nav-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 8px;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+.cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.cal-day:hover:not(.disabled):not(.empty) {
+    background: rgba(255, 255, 255, 0.1);
+}
+.cal-day.selected {
+    background: var(--accent-blue, #4EA8FF);
+    color: #fff;
+    font-weight: 600;
+}
+.cal-day.disabled {
+    color: rgba(255, 255, 255, 0.15);
+    cursor: not-allowed;
+}
+.cal-day.empty {
+    cursor: default;
+}
+
+/* =========================================
+   ВРЕМЯ (ГРУППЫ)
+   ========================================= */
+.time-group {
+    margin-bottom: 16px;
+}
+.time-group:last-child {
+    margin-bottom: 0;
+}
+.time-group-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.time-slots-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.time-slot {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.time-slot:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+.time-slot.selected {
+    background: rgba(78, 168, 255, 0.15);
+    border-color: var(--accent-blue, #4EA8FF);
+    color: var(--accent-blue, #4EA8FF);
+    font-weight: 600;
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   БУРГЕР-МЕНЮ
+   ========================================================================= */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 0;
+    gap: 5px;
+    transition: all 0.25s ease;
+}
+
+.burger-menu:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(78, 168, 255, 0.4);
+}
+
+.burger-line {
+    width: 20px;
+    height: 2px;
+    background: #8F9CAE;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.burger-menu.active .burger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.burger-menu.active .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active .burger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ==========================================================================
+   МОБИЛЬНОЕ МЕНЮ (OVERLAY)
+   ========================================================================= */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 90px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(6, 6, 8, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu {
+    padding: 40px 24px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 16px 20px;
+    color: #8F9CAE;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #4EA8FF;
+}
+
+.mobile-nav-link-cta {
+    background: #4EA8FF;
+    color: #060608;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+.mobile-nav-link-cta:hover {
+    background: #2F8FFF;
+    color: #060608;
+}
+
+/* ==========================================================================
+   АДАПТИВ ШАПКИ: ПЛАНШЕТЫ (768px - 991px)
+   ========================================================================= */
+@media (min-width: 768px) and (max-width: 991px) {
+    .navbar {
+        height: 96px;
+    }
+
+    .nav-container {
+        padding: 0 32px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 28px;
+    }
+
+    .nav-link {
+        font-size: 15px;
+    }
+
+    .nav-right-actions {
+        gap: 16px;
+    }
+
+    .btn-nav {
+        padding: 10px 22px;
+        font-size: 13px;
+    }
+
+    .lang-switch {
+        padding: 4px;
+    }
+
+    .lang-btn {
+        padding: 7px 14px; /* Увеличено */
+        font-size: 13px;   /* Увеличено */
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ ШАПКИ: МОБИЛЬНЫЕ УСТРОЙСТВА (до 767px)
+   Логотип слева, lang-switch + бургер справа
+   ========================================================================= */
+@media (max-width: 767px) {
+    .navbar {
+        height: 84px;
+    }
+
+    .nav-container {
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    /* Скрываем десктопное меню и кнопку "Найти напарника" */
+    .nav-links {
+        display: none;
+    }
+
+    .btn-partner-nav {
+        display: none;
+    }
+
+    .nav-right-actions {
+        gap: 14px;
+    }
+
+    /* Увеличенный lang-switch */
+    .lang-switch {
+        padding: 4px;
+    }
+
+    .lang-btn {
+        padding: 7px 14px; /* Было 5px 10px */
+        font-size: 13px;   /* Было 11px */
+    }
+
+    /* Показываем и увеличиваем бургер-меню */
+    .burger-menu {
+        display: flex;
+        width: 46px;       /* Увеличена область нажатия */
+        height: 46px;
+    }
+
+    .burger-line {
+        width: 22px;
+    }
+
+    .mobile-menu-overlay {
+        top: 84px;
+    }
+
+    .mobile-menu {
+        padding: 32px 20px;
+    }
+
+    .mobile-nav-link {
+        font-size: 16px;
+        padding: 14px 18px;
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВ ШАПКИ: ОЧЕНЬ УЗКИЕ ЭКРАНЫ (до 480px)
+   ========================================================================= */
+@media (max-width: 480px) {
+    .navbar {
+        height: 76px;
+    }
+
+    .nav-container {
+        padding: 0 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-right-actions {
+        gap: 12px;
+    }
+
+    .lang-switch {
+        padding: 3px;
+    }
+
+    .lang-btn {
+        padding: 6px 12px; /* Было 4px 9px */
+        font-size: 12px;   /* Было 10px */
+    }
+
+    .burger-menu {
+        width: 44px;       /* Было 40px */
+        height: 44px;      /* Было 40px */
+    }
+
+    .burger-line {
+        width: 20px;       /* Было 18px */
+    }
+
+    .mobile-menu-overlay {
+        top: 76px;
+    }
+
+    .mobile-menu {
+        padding: 28px 16px;
+    }
+
+    .mobile-nav-link {
+        font-size: 15px;
+        padding: 13px 16px;
+    }
+}
