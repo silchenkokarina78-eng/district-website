@@ -1,42 +1,25 @@
-
-const REPO_OWNER = 'silchenkokarina78-eng';
-const REPO_NAME  = 'database.json';          
-const FILE_PATH  = 'database.json';     
-const FILE_PATH_EN = 'dubai-en.json';   
-const GITHUB_TOKEN = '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';
-
-// ==========================================================================
-// ЗАГРУЗКА ДАННЫХ
-// ==========================================================================
-let hubsData = {}; 
-
 async function loadClubsData() {
-    const lang = window.i18n ? window.i18n.getLang() : 'ru';
-    const fileName = lang === 'en' ? FILE_PATH_EN : FILE_PATH;
-
     try {
-        const response = await fetch(
-            `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${fileName}`, 
-            {
-                headers: {
-                    'Authorization': `Bearer ${GITHUB_TOKEN}`,
-                    'Accept': 'application/vnd.github.v3.raw'
-                }
-            }
-        );
+        // Определяем язык: из i18n.js или localStorage, по умолчанию русский
+        let lang = 'ru';
+        if (window.i18n && window.i18n.getLang) {
+            lang = window.i18n.getLang();
+        } else {
+            const saved = localStorage.getItem('site_lang');
+            if (saved === 'en') lang = 'en';
+        }
+
+        // Выбираем файл в зависимости от языка
+        const fileName = lang === 'en' ? 'database-en.json' : 'database-ru.json';
         
-        if (!response.ok) {
-            throw new Error('Ошибка загрузки: ' + response.status);
-        }
+        console.log(`Загружаем базу для языка: ${lang} (${fileName})`);
 
-        const textData = await response.text();
-
-        if (textData.trim().startsWith('<')) {
-            throw new Error('GitHub вернул HTML вместо JSON. Проверьте токен или имя репозитория.');
-        }
-
-        hubsData = JSON.parse(textData); 
-        console.log(`✅ Данные загружены (${lang}):`, hubsData);
+        const response = await fetch(fileName);
+        
+        if (!response.ok) throw new Error('Ошибка загрузки: ' + response.status);
+        
+        hubsData = await response.json(); 
+        console.log('✅ Данные загружены:', hubsData);
         
         if (typeof initHub === 'function') {
             initHub(); 
@@ -46,9 +29,6 @@ async function loadClubsData() {
         console.error('❌ Не удалось загрузить базу:', error);
     }
 }
-
-
-
 // ==========================================================================
 // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ИНИЦИАЛИЗАЦИЯ
 // ==========================================================================
