@@ -52,16 +52,19 @@
     if (!SUPPORTED.includes(lang)) return;
     localStorage.setItem(STORAGE_KEY, lang);
     
-    // Обновляем URL без перезагрузки страницы
+    // Меняем URL и перезагружаем страницу,
+    // чтобы hub.js загрузил базу на нужном языке
     const url = new URL(location.href);
     url.searchParams.set('lang', lang);
-    history.replaceState(null, '', url);
-    
-    applyTranslations(lang);
+    location.href = url.toString();
   }
 
   // Глобальный объект, если понадобится вызвать из других скриптов
-  window.i18n = { setLang, getLang: () => document.documentElement.lang };
+  window.i18n = { 
+    setLang, 
+    getLang: () => document.documentElement.lang,
+    applyTranslations // <-- добавили, чтобы hub.js мог вызывать перевод
+  };
 
   // 4. Запуск при загрузке страницы
   document.addEventListener('DOMContentLoaded', () => {

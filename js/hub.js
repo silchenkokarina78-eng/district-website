@@ -1,26 +1,43 @@
 async function loadClubsData() {
     try {
-        // Определяем язык: из i18n.js или localStorage, по умолчанию русский
-        let lang = 'ru';
-        if (window.i18n && window.i18n.getLang) {
-            lang = window.i18n.getLang();
-        } else {
-            const saved = localStorage.getItem('site_lang');
-            if (saved === 'en') lang = 'en';
-        }
-
-        // Выбираем файл в зависимости от языка
-        const fileName = lang === 'en' ? 'database-en.json' : 'database-ru.json';
-        
+        const urlLang = new URLSearchParams(window.location.search).get('lang');
+        let lang = (urlLang || localStorage.getItem('site_lang') || 'ru').toLowerCase().slice(0, 2);
+        const fileName = (lang === 'en') ? 'database-en.json' : 'database-ru.json';
         console.log(`Загружаем базу для языка: ${lang} (${fileName})`);
 
         const response = await fetch(fileName);
-        
         if (!response.ok) throw new Error('Ошибка загрузки: ' + response.status);
         
-        hubsData = await response.json(); 
-        console.log('✅ Данные загружены:', hubsData);
+        const raw = await response.json();
+
+        // ==========================================================
+        // АДАПТАЦИЯ АНГЛИЙСКОЙ БАЗЫ (объекты по ID → массив spots)
+        // ==========================================================
+        if (lang === 'en' && raw.dubai && !Array.isArray(raw.dubai.spots)) {
+            const city = raw.dubai;
+            const spots = [];
+            
+            for (const key in city) {
+                if (['cityName', 'country', 'desc', 'heroImage', 'spots', 'tag'].includes(key)) continue;
+                const spot = city[key];
+                if (spot && typeof spot === 'object' && spot.name) {
+                    spot.id = key; // добавляем id внутрь объекта
+                    spots.push(spot);
+                }
+            }
+            city.spots = spots;
+            
+            // Сохраняем словарь тегов для перевода
+            if (raw.tag) {
+                window.TAG_TRANSLATIONS = raw.tag;
+            }
+        }
+
         
+        hubsData = raw;
+console.log('✅ Данные загружены:', hubsData);
+console.log('🔍 lang:', lang, 'spots?', hubsData.dubai?.spots?.length);
+
         if (typeof initHub === 'function') {
             initHub(); 
         }
@@ -40,56 +57,61 @@ let activeTagFilters = new Set();
 let currentHub = null;
 let isPassportActive = localStorage.getItem('district_passport_active') === 'true';
 
-// Вспомогательная функция для получения перевода с фолбэком
-function t(key, fallback = '') {
-    const lang = window.i18n ? window.i18n.getLang() : 'ru';
-    const dict = (window.LOCALES && window.LOCALES[lang]) || {};
-    return dict[key] || fallback;
-}
+    // Вспомогательная функция для получения перевода с фолбэком
+    function t(key, fallback = '') {
+        const lang = window.i18n ? window.i18n.getLang() : 'ru';
+        const dict = (window.LOCALES && window.LOCALES[lang]) || {};
+        return dict[key] || fallback;
+    }
 
-// Функция инициализации хаба (вызывается из loadClubsData)
-function initHub() {
-    const cityNameEl = document.getElementById("hubCityName");
-    if (!cityNameEl) return;
+    // Функция инициализации хаба (вызывается из loadClubsData)
+    function initHub() {
+        const cityNameEl = document.getElementById("hubCityName");
+        if (!cityNameEl) return;
 
-    try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const cityParam = urlParams.get('city');
-        currentCityKey = cityParam ? cityParam.trim().toLowerCase() : 'dubai';
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const cityParam = urlParams.get('city');
+            currentCityKey = cityParam ? cityParam.trim().toLowerCase() : 'dubai';
 
-        const sportParam = urlParams.get('sport');
-        currentSport = sportParam ? sportParam.trim().toLowerCase() : 'all';
+            const sportParam = urlParams.get('sport');
+            currentSport = sportParam ? sportParam.trim().toLowerCase() : 'all';
 
-        console.log("ТЕКУЩИЙ СПОРТ:", currentSport); 
+            console.log("ТЕКУЩИЙ СПОРТ:", currentSport); 
 
-        if (!hubsData[currentCityKey]) {
-            currentCityKey = 'dubai';
-        }
+            if (!hubsData[currentCityKey]) {
+                currentCityKey = 'dubai';
+            }
 
-        currentHub = hubsData[currentCityKey];
-        console.log("ТЕКУЩИЙ ХАБ:", currentHub);
 
-        // === ЛОКАЛИЗАЦИЯ ЗАГОЛОВКОВ ХАБА ===
-        // Пытаемся взять перевод из LOCALES по ключу вида "hub.city.dubai"
-        // Если ключа нет — используем данные из JSON (currentHub)
-        const cityKey = `hub.city.${currentCityKey}`;
-        const countryKey = `hub.country.${currentCityKey}`;
-        const descKey = `hub.desc.${currentCityKey}`;
+    console.log('🔍 Перед currentHub: spots?', hubsData[currentCityKey]?.spots?.length);
+    currentHub = hubsData[currentCityKey];
 
-        cityNameEl.innerText = t(cityKey, currentHub.cityName);
-        
-        const countryEl = document.getElementById("hubCountry");
-        if (countryEl) countryEl.innerText = t(countryKey, currentHub.country);
-        
-        const descEl = document.getElementById("hubCityDesc");
-        if (descEl) descEl.innerText = t(descKey, currentHub.desc);
 
-        if (currentHub.heroImage) {
-            document.body.style.backgroundImage = `
-                linear-gradient(to bottom, rgba(10, 10, 12, 0.65) 0px, rgba(10, 10, 12, 0.88) 420px, #0a0a0c 680px),
-                url('${currentHub.heroImage}')
-            `;
-        }
+            console.log("ТЕКУЩИЙ ХАБ:", currentHub);
+
+            // === ЛОКАЛИЗАЦИЯ ЗАГОЛОВКОВ ХАБА ===
+            // Пытаемся взять перевод из LOCALES по ключу вида "hub.city.dubai"
+            // Если ключа нет — используем данные из JSON (currentHub)
+            const cityKey = `hub.city.${currentCityKey}`;
+            const countryKey = `hub.country.${currentCityKey}`;
+            const descKey = `hub.desc.${currentCityKey}`;
+
+            // Приоритет: данные из JSON (currentHub) → перевод из LOCALES → fallback
+cityNameEl.innerText = currentHub.cityName || t(cityKey, 'Dubai');
+
+const countryEl = document.getElementById("hubCountry");
+if (countryEl) countryEl.innerText = currentHub.country || t(countryKey, 'UAE');
+
+const descEl = document.getElementById("hubCityDesc");
+if (descEl) descEl.innerText = currentHub.desc || t(descKey, '');
+
+            if (currentHub.heroImage) {
+                document.body.style.backgroundImage = `
+                    linear-gradient(to bottom, rgba(10, 10, 12, 0.65) 0px, rgba(10, 10, 12, 0.88) 420px, #0a0a0c 680px),
+                    url('${currentHub.heroImage}')
+                `;
+            }
 
         // Заголовок вкладки тоже локализуем
         document.title = `${t('page.hub.title', 'District Hub')} — ${t(cityKey, currentHub.cityName)}`;
@@ -191,6 +213,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+
+
+    
     // Переключение табов видов спорта
     document.querySelectorAll("#sportTabs .sport-tab").forEach(tab => {
         tab.addEventListener("click", () => {
@@ -279,136 +304,267 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================================================
     // 3. ЕДИНЫЙ СЛОВАРЬ ЦВЕТОВ ПО СМЫСЛУ И ВИЗУАЛЬНЫМ АССОЦИАЦИЯМ
     // ==========================================================================
+const tagStylesMap = {
+    // 🟢 Доступ, свобода входа и природа (tag-green / tag-access)
+    "Разовый вход": "tag-access",
+    "Single entry": "tag-access",
+    "Drop-in": "tag-access",
+    "Без членства": "tag-access",
+    "No membership": "tag-access",
+    "No membership required": "tag-access",
+    "Без контракта": "tag-access",
+    "No contract": "tag-access",
+    "Open Gym": "tag-access",
+    "Бесплатно": "tag-green",
+    "Free": "tag-green",
+    "Бесплатный": "tag-green",
+    "Открытый": "tag-green",
+    "Outdoor": "tag-green",
+    "Outdoors": "tag-green",
+    "Открытый зал": "tag-green",
+    "Open gym": "tag-green",
+    "Открытый бассейн": "tag-green",
+    "Outdoor pool": "tag-green",
+    "На открытом воздухе": "tag-green",
+    "Парк / Трейл": "tag-green",
+    "Park / Trail": "tag-green",
+    "Трава": "tag-green",
+    "Grass": "tag-green",
+    "МТБ / Трейл": "tag-green",
+    "MTB / Trail": "tag-green",
+    "Хатха / Айенгар": "tag-green",
+    "Hatha / Iyengar": "tag-green",
 
-    const tagStylesMap = {
-        // 🟢 Доступ, свобода входа и природа (tag-green / tag-access)
-        "Разовый вход": "tag-access",
-        "Без членства": "tag-access",
-        "Без контракта": "tag-access",
-        "Open Gym": "tag-access",
-        "Бесплатно": "tag-green",
-        "Бесплатный": "tag-green",
-        "Открытый": "tag-green",
-        "Открытый зал": "tag-green",
-        "Открытый бассейн": "tag-green",
-        "На открытом воздухе": "tag-green",
-        "Парк / Трейл": "tag-green",
-        "Трава": "tag-green",
-        "МТБ / Трейл": "tag-green",
-        "Хатха / Айенгар": "tag-green",
+    // ❄️ Вода, прохлада, лед и стекло (tag-ice)
+    "Бассейн": "tag-ice",
+    "Pool": "tag-ice",
+    "50 м": "tag-ice",
+    "50 m": "tag-ice",
+    "25 м": "tag-ice",
+    "25 m": "tag-ice",
+    "Охлаждение": "tag-ice",
+    "Cooling": "tag-ice",
+    "Кондиционер": "tag-ice",
+    "Air conditioning": "tag-ice",
+    "Air-conditioned": "tag-ice",
+    "У воды / пляж": "tag-ice",
+    "Waterfront / beach": "tag-ice",
+    "Waterfront / Beach": "tag-ice",
+    "Набережная": "tag-ice",
+    "Promenade": "tag-ice",
+    "Открытая вода": "tag-ice",
+    "Open water": "tag-ice",
+    "Панорамный": "tag-ice",
+    "Panoramic": "tag-ice",
+    "Panoramic view": "tag-ice",
+    "Стеклянная стена": "tag-ice",
+    "Glass wall": "tag-ice",
+    "Равнина": "tag-ice",
+    "Flat": "tag-ice",
 
-        // ❄️ Вода, прохлада, лед и стекло (tag-ice)
-        "Бассейн": "tag-ice",
-        "50 м": "tag-ice",
-        "25 м": "tag-ice",
-        "Охлаждение": "tag-ice",
-        "Кондиционер": "tag-ice",
-        "У воды / пляж": "tag-ice",
-        "Набережная": "tag-ice",
-        "Открытая вода": "tag-ice",
-        "Панорамный": "tag-ice",
-        "Стеклянная стена": "tag-ice",
-        "Равнина": "tag-ice",
+    // 🌊 Морская вода, поток и мягкие практики (tag-teal)
+    "Морская вода / озон": "tag-teal",
+    "Sea water / Ozone": "tag-teal",
+    "Без справки": "tag-teal",
+    "No certificate": "tag-teal",
+    "Виньяса / Флоу": "tag-teal",
+    "Vinyasa / Flow": "tag-teal",
+    "Аэройога": "tag-teal",
+    "Aerial yoga": "tag-teal",
+    "Электровелосипеды": "tag-teal",
+    "E-bikes": "tag-teal",
+    "Язык занятий": "tag-teal",
+    "Class language": "tag-teal",
 
-        // 🌊 Морская вода, поток и мягкие практики (tag-teal)
-        "Морская вода / озон": "tag-teal",
-        "Без справки": "tag-teal",
-        "Виньяса / Флоу": "tag-teal",
-        "Аэройога": "tag-teal",
-        "Электровелосипеды": "tag-teal",
-        "Язык занятий": "tag-teal",
+    // 🟠 Покрытия кортов, ринг, железо и беговые дорожки (tag-terracotta)
+    "Хард": "tag-terracotta",
+    "Hard court": "tag-terracotta",
+    "Грунт": "tag-terracotta",
+    "Clay": "tag-terracotta",
+    "Грунт / Тропа": "tag-terracotta",
+    "Clay / Trail": "tag-terracotta",
+    "Тартан / Резина": "tag-terracotta",
+    "Tartan / Rubber": "tag-terracotta",
+    "Стадион 400 м": "tag-terracotta",
+    "400 m stadium": "tag-terracotta",
+    "Ринг": "tag-terracotta",
+    "Ring": "tag-terracotta",
+    "Boxing ring": "tag-terracotta",
+    "Тяжелые мешки": "tag-terracotta",
+    "Heavy bags": "tag-terracotta",
+    "Свободные веса": "tag-terracotta",
+    "Free weights": "tag-terracotta",
+    "Reformer": "tag-terracotta",
+    "Мат (коврики)": "tag-terracotta",
+    "Mats": "tag-terracotta",
+    "Cadillac / Tower": "tag-terracotta",
+    "Аштанга": "tag-terracotta",
+    "Ashtanga": "tag-terracotta",
+    "Шоссе": "tag-terracotta",
+    "Highway": "tag-terracotta",
+    "Шоссейники": "tag-terracotta",
+    "Road bikes": "tag-terracotta",
 
-        // 🟠 Покрытия кортов, ринг, железо и беговые дорожки (tag-terracotta)
-        "Хард": "tag-terracotta",
-        "Грунт": "tag-terracotta",
-        "Грунт / Тропа": "tag-terracotta",
-        "Тартан / Резина": "tag-terracotta",
-        "Стадион 400 м": "tag-terracotta",
-        "Ринг": "tag-terracotta",
-        "Тяжелые мешки": "tag-terracotta",
-        "Свободные веса": "tag-terracotta",
-        "Reformer": "tag-terracotta",
-        "Мат (коврики)": "tag-terracotta",
-        "Cadillac / Tower": "tag-terracotta",
-        "Аштанга": "tag-terracotta",
-        "Шоссе": "tag-terracotta",
-        "Шоссейники": "tag-terracotta",
+    // 🟡 Энергия, жара, интенсив, время и еда (tag-amber)
+    "24/7": "tag-amber",
+    "Подогрев": "tag-amber",
+    "Heated": "tag-amber",
+    "Горячая йога": "tag-amber",
+    "Hot yoga": "tag-amber",
+    "HYROX / Кроссфит": "tag-amber",
+    "HYROX / CrossFit": "tag-amber",
+    "Фитнес-бокс": "tag-amber",
+    "Fitness boxing": "tag-amber",
+    "Велотрасса (без машин)": "tag-amber",
+    "Bike track (no cars)": "tag-amber",
+    "Грэвел / Грунт": "tag-amber",
+    "Gravel / Dirt": "tag-amber",
+    "Грэвел / МТБ": "tag-amber",
+    "Gravel / MTB": "tag-amber",
+    "Кафе": "tag-amber",
+    "Cafe": "tag-amber",
+    "Велокафе": "tag-amber",
+    "Bike cafe": "tag-amber",
 
-        // 🟡 Энергия, жара, интенсив, время и еда (tag-amber)
-        "24/7": "tag-amber",
-        "Подогрев": "tag-amber",
-        "Горячая йога": "tag-amber",
-        "HYROX / Кроссфит": "tag-amber",
-        "Фитнес-бокс": "tag-amber",
-        "Велотрасса (без машин)": "tag-amber",
-        "Грэвел / Грунт": "tag-amber",
-        "Грэвел / МТБ": "tag-amber",
-        "Кафе": "tag-amber",
-        "Велокафе": "tag-amber",
+    // 💡 Свет (tag-light)
+    "Освещение": "tag-light",
+    "Floodlights": "tag-light",
+    "Lighting": "tag-light",
 
-        // 💡 Свет (tag-light)
-        "Освещение": "tag-light",
+    // 🔴 Боевые искусства, спарринги и тяжелый рельеф (tag-red)
+    "Классический бокс": "tag-red",
+    "Classic boxing": "tag-red",
+    "Муай-тай / ММА": "tag-red",
+    "Muay Thai / MMA": "tag-red",
+    "Зона единоборств": "tag-red",
+    "Martial arts zone": "tag-red",
+    "Спарринги": "tag-red",
+    "Sparring": "tag-red",
+    "Работа на лапах": "tag-red",
+    "Pad work": "tag-red",
+    "Горы / Набор высоты": "tag-red",
+    "Mountains / Elevation": "tag-red",
 
-        // 🔴 Боевые искусства, спарринги и тяжелый рельеф (tag-red)
-        "Классический бокс": "tag-red",
-        "Муай-тай / ММА": "tag-red",
-        "Зона единоборств": "tag-red",
-        "Спарринги": "tag-red",
-        "Работа на лапах": "tag-red",
-        "Горы / Набор высоты": "tag-red",
+    // 🟣 Комьюнити, группы, релакс, спа и партнерские сети (tag-purple)
+    "Сауна / спа": "tag-purple",
+    "Sauna / spa": "tag-purple",
+    "Sauna / Spa": "tag-purple",
+    "Инь / Ресторатив": "tag-purple",
+    "Yin / Restorative": "tag-purple",
+    "Медитация / Саундхилинг": "tag-purple",
+    "Meditation / Sound healing": "tag-purple",
+    "ClassPass": "tag-purple",
+    "Групповые программы": "tag-purple",
+    "Group classes": "tag-purple",
+    "Group programs": "tag-purple",
+    "Мини-группы": "tag-purple",
+    "Small groups": "tag-purple",
+    "Открытые игры": "tag-purple",
+    "Open matches": "tag-purple",
+    "Open games": "tag-purple",
+    "Открытые игры / группы": "tag-purple",
+    "Open play / groups": "tag-purple",
+    "Open games / groups": "tag-purple",
+    "Открытые игры / Американо": "tag-purple",
+    "Open matches / Americano": "tag-purple",
+    "Open games / Americano": "tag-purple",
+    "Поиск партнера": "tag-purple",
+    "Partner search": "tag-purple",
+    "Поиск партнера / Club Night": "tag-purple",
+    "Partner search / Club Night": "tag-purple",
+    "Беговой клуб": "tag-purple",
+    "Run club": "tag-purple",
+    "Running club": "tag-purple",
+    "Групповые заезды": "tag-purple",
+    "Group rides": "tag-purple",
+    "Ковер": "tag-purple",
+    "Carpet": "tag-purple",
 
-        // 🟣 Комьюнити, группы, релакс, спа и партнерские сети (tag-purple)
-        "Сауна / спа": "tag-purple",
-        "Инь / Ресторатив": "tag-purple",
-        "Медитация / Саундхилинг": "tag-purple",
-        "ClassPass": "tag-purple",
-        "Групповые программы": "tag-purple",
-        "Мини-группы": "tag-purple",
-        "Открытые игры": "tag-purple",
-        "Открытые игры / группы": "tag-purple",
-        "Открытые игры / Американо": "tag-purple",
-        "Поиск партнера": "tag-purple",
-        "Поиск партнера / Club Night": "tag-purple",
-        "Беговой клуб": "tag-purple",
-        "Групповые заезды": "tag-purple",
-        "Ковер": "tag-purple",
+    // 🌸 Женские зоны и программы (tag-women)
+    "Только для женщин": "tag-women",
+    "Ladies only": "tag-women",
+    "Women only": "tag-women",
+    "Женские часы / зона": "tag-women",
+    "Ladies hours / zone": "tag-women",
+    "Women's hours / zone": "tag-women",
+    "Для беременных": "tag-women",
+    "For pregnant": "tag-women",
 
-        // 🌸 Женские зоны и программы (tag-women)
-        "Только для женщин": "tag-women",
-        "Женские часы / зона": "tag-women",
-        "Для беременных": "tag-women",
+    // 🔵 Навигация, спорт-форматы и персональная работа (tag-metro)
+    "Рядом с метро": "tag-metro",
+    "Near metro": "tag-metro",
+    "Без светофоров": "tag-metro",
+    "No traffic lights": "tag-metro",
+    "Кольцевой": "tag-metro",
+    "Loop": "tag-metro",
+    "Корт 1 на 1": "tag-metro",
+    "1-on-1 court": "tag-metro",
+    "1v1 singles court": "tag-metro",
+    "Парный корт": "tag-metro",
+    "Doubles court": "tag-metro",
+    "Спортивные дорожки": "tag-metro",
+    "Sports tracks": "tag-metro",
+    "Тренер / спарринг": "tag-metro",
+    "Coach / sparring": "tag-metro",
+    "Coach / Sparring": "tag-metro",
+    "Тренер / Мастерс": "tag-metro",
+    "Coach / Masters": "tag-metro",
+    "Индивидуально": "tag-metro",
+    "One-on-one": "tag-metro",
+    "1-on-1 training": "tag-metro",
+    "Байк-фит": "tag-metro",
+    "Bike fit": "tag-metro",
 
-        // 🔵 Навигация, спорт-форматы и персональная работа (tag-metro)
-        "Рядом с метро": "tag-metro",
-        "Без светофоров": "tag-metro",
-        "Кольцевой": "tag-metro",
-        "Корт 1 на 1": "tag-metro",
-        "Парный корт": "tag-metro",
-        "Спортивные дорожки": "tag-metro",
-        "Тренер / спарринг": "tag-metro",
-        "Тренер / Мастерс": "tag-metro",
-        "Индивидуально": "tag-metro",
-        "Байк-фит": "tag-metro",
+    // ⚪ Базовый комфорт, крытые залы, прокат и быт (tag-comfort)
+    "Крытый": "tag-comfort",
+    "Indoor": "tag-comfort",
+    "Крытый манеж": "tag-comfort",
+    "Indoor arena": "tag-comfort",
+    "Высокие потолки": "tag-comfort",
+    "High ceilings": "tag-comfort",
+    "Асфальт": "tag-comfort",
+    "Asphalt": "tag-comfort",
+    "Парковка": "tag-comfort",
+    "Parking": "tag-comfort",
+    "Душевые": "tag-comfort",
+    "Showers": "tag-comfort",
+    "Душ и локеры": "tag-comfort",
+    "Showers & lockers": "tag-comfort",
+    "Полотенца включены": "tag-comfort",
+    "Towels included": "tag-comfort",
+    "Полотенца / шапочки": "tag-comfort",
+    "Towels / caps": "tag-comfort",
+    "Носки / коврики выдают": "tag-comfort",
+    "Socks / mats provided": "tag-comfort",
+    "Коврики включены": "tag-comfort",
+    "Mats included": "tag-comfort",
+    "Прокат ракеток": "tag-comfort",
+    "Racket rental": "tag-comfort",
+    "Прокат экипировки": "tag-comfort",
+    "Gear rental": "tag-comfort",
+    "Прокат рядом": "tag-comfort",
+    "Rental nearby": "tag-comfort",
+    "Прокат шлема и педалей": "tag-comfort",
+    "Helmet & pedal rental": "tag-comfort",
+    "Веломастерская": "tag-comfort",
+    "Bike workshop": "tag-comfort",
+    "Магазин экипировки": "tag-comfort",
+    "Gear shop": "tag-comfort",
 
-        // ⚪ Базовый комфорт, крытые залы, прокат и быт (tag-comfort)
-        "Крытый": "tag-comfort",
-        "Крытый манеж": "tag-comfort",
-        "Высокие потолки": "tag-comfort",
-        "Асфальт": "tag-comfort",
-        "Парковка": "tag-comfort",
-        "Душевые": "tag-comfort",
-        "Душ и локеры": "tag-comfort",
-        "Полотенца включены": "tag-comfort",
-        "Полотенца / шапочки": "tag-comfort",
-        "Носки / коврики выдают": "tag-comfort",
-        "Коврики включены": "tag-comfort",
-        "Прокат ракеток": "tag-comfort",
-        "Прокат экипировки": "tag-comfort",
-        "Прокат рядом": "tag-comfort",
-        "Прокат шлема и педалей": "tag-comfort",
-        "Веломастерская": "tag-comfort",
-        "Магазин экипировки": "tag-comfort"
-    };
+    // 🏃 Для беговых маршрутов
+    "Линейный": "tag-green",
+    "Point-to-point": "tag-green",
+    "Вдоль воды": "tag-green",
+    "Waterfront": "tag-green",
+    "Достопримечательности": "tag-green",
+    "Landmarks": "tag-green",
+    "Тихие улицы": "tag-green",
+    "Quiet streets": "tag-green",
+    "Парк": "tag-green",
+    "Park": "tag-green",
+    "Исторический центр": "tag-green",
+    "Historic center": "tag-green"
+};
 
     function getTagSemanticClass(tagText) {
         if (!tagText) return "tag-comfort";
@@ -535,21 +691,32 @@ const sportFiltersConfig = {
     }
 };
 
-// Адаптируем конфиг под конкретный город (Метро vs Парковка)
 function getActiveSportConfig() {
     const filterKey = currentSport === "cycling" ? `cycling_${currentCyclingSubType}` : currentSport;
     const rawConfig = sportFiltersConfig[filterKey] || sportFiltersConfig.all;
     const hasMetro = currentHub && currentHub.hasMetro !== false;
+    const lang = window.i18n ? window.i18n.getLang() : 'ru';
 
     const mapCityTag = (tag) => {
         if (!hasMetro && tag === "Рядом с метро") return "Парковка";
         return tag;
     };
 
-    const quick = [...new Set(rawConfig.quick.map(mapCityTag))];
+    // Переводим тег, если язык не русский
+    const localizeTag = (tag) => {
+        const mapped = mapCityTag(tag);
+        return lang === 'ru' ? mapped : translateTag(mapped);
+    };
+
+    // Переводим название категории
+    const localizeCat = (catName) => {
+        return lang === 'ru' ? catName : translateFilterCategory(catName);
+    };
+
+    const quick = [...new Set(rawConfig.quick.map(localizeTag))];
     const categories = {};
     for (const [catName, tags] of Object.entries(rawConfig.categories)) {
-        categories[catName] = [...new Set(tags.map(mapCityTag))];
+        categories[localizeCat(catName)] = [...new Set(tags.map(localizeTag))];
     }
 
     return { quick, categories };
@@ -1035,9 +1202,9 @@ if (countText) {
             ? `<div class="spot-rating-badge"><span class="star-icon">★</span> ${spot.rating}</div>`
             : "";
 
-        const mapLinkHTML = spot.mapUrl
-            ? `<a href="${spot.mapUrl}" target="_blank" rel="noopener" class="spot-map-btn" title="${isRoute ? 'Открыть точку старта на карте' : 'Открыть точку на карте'}">${isRoute ? '🚩 Старт ↗' : '📍 Карта ↗'}</a>`
-            : "";
+       const mapLinkHTML = spot.mapUrl
+    ? `<a href="${spot.mapUrl}" target="_blank" rel="noopener" class="spot-map-btn" title="${isRoute ? t('map.title.start', 'Открыть точку старта на карте') : t('map.title.point', 'Открыть точку на карте')}">${isRoute ? t('map.btn.start', '🚩 Старт ↗') : t('map.btn.point', '📍 Карта ↗')}</a>`
+    : "";
 
         let metaHTML = "";
         if (spot.district || spot.hours) {
@@ -1191,12 +1358,18 @@ if (countText) {
         };
 
         // Заголовки секций внутри Paywall адаптируются под маршрут или зал
-        const section1Title = isRoute ? "Трек и прокат у старта" : "Формат цен";
-        const section2Title = isRoute ? "Логистика и советы" : "Правила входа";
-        const section3Title = isRoute ? "GPX-трек и ссылки" : "Контакты";
-        const lockedHintText = isRoute
-            ? "Откройте GPX-трек, точки воды, душа и прокат на старте"
-            : "Откройте формат подписок, обход контрактов и правила входа";
+        const section1Title = isRoute 
+    ? t('paywall.section1.route', 'Трек и прокат у старта') 
+    : t('paywall.section1.venue', 'Формат цен');
+const section2Title = isRoute 
+    ? t('paywall.section2.route', 'Логистика и советы') 
+    : t('paywall.section2.venue', 'Правила входа');
+const section3Title = isRoute 
+    ? t('paywall.section3.route', 'GPX-трек и ссылки') 
+    : t('paywall.section3.venue', 'Контакты');
+const lockedHintText = isRoute
+    ? t('paywall.hint.route', 'Откройте GPX-трек, точки воды, душа и прокат на старте')
+    : t('paywall.hint.venue', 'Откройте формат подписок, обход контрактов и правила входа');
         let drawerContentHTML = "";
         if (isCurrentlyLocked) {
             drawerContentHTML = `

@@ -5,6 +5,7 @@ window.LOCALES.en = {
   "nav.how": "How It Works",
   "nav.hub": "Hub",
   "nav.pricing": "Pricing",
+  "nav.findPartner": "Find a partner",
   
   // Главная страница
   "hero.title": "Welcome",
@@ -124,6 +125,27 @@ window.LOCALES.en = {
 
 
 
+
+
+
+  // Paywall headers
+"paywall.section1.route": "Track & rental at start",
+"paywall.section1.venue": "Pricing format",
+"paywall.section2.route": "Logistics & tips",
+"paywall.section2.venue": "Entry rules",
+"paywall.section3.route": "GPX track & links",
+"paywall.section3.venue": "Contacts",
+"paywall.hint.route": "Unlock the GPX track, water points, showers and rentals at start",
+"paywall.hint.venue": "Unlock pricing format, contract workarounds and entry rules",
+
+// Map button
+"map.title.start": "Open start point on map",
+"map.title.point": "Open point on map",
+"map.btn.start": "🚩 Start ↗",
+"map.btn.point": "📍 Map ↗",
+
+// Passport button
+"passport.have": "I have a District Passport",
 
 
 
