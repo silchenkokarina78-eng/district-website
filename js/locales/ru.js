@@ -149,7 +149,74 @@ window.LOCALES.ru = {
 
 
 
+// Модальное окно
+"modal.close": "Закрыть",
+"modal.title": "Быстрая заявка на ручной подбор оппонента",
+"modal.subtitle": "Нет времени искать? Свяжем с идеальным оппонентом или тренером. <br> Прием заявок — минимум за 48 часов до игры.",
+"modal.name.label": "Ваше имя",
+"modal.name.placeholder": "Например, Александр",
+"modal.contact.label": "Контактные данные",
+"modal.contact.placeholder": "Telegram @username или Телефон",
+"modal.city.label": "Город",
+"modal.city.dubai": "Дубай",
+"modal.city.abuDhabi": "Абу-Даби",
+"modal.city.riyadh": "Эр-Рияд",
+"modal.city.tbilisi": "Тбилиси",
+"modal.city.lisbon": "Лиссабон",
+"modal.city.barcelona": "Барселона",
+"modal.city.london": "Лондон",
+"modal.city.milan": "Милан",
+"modal.city.bali": "Бали",
+"modal.city.phuket": "Пхукет",
+"modal.city.bangkok": "Бангкок",
+"modal.city.tokyo": "Токио",
+"modal.city.newYork": "Нью-Йорк",
+"modal.city.miami": "Майами",
+"modal.city.mexicoCity": "Мехико",
+"modal.soon": "Скоро",
+"modal.sport.label": "Вид спорта",
+"modal.sport.placeholder": "Выбери спорт",
+"modal.sport.padel": "Падел",
+"modal.sport.tennis": "Теннис",
+"modal.level.label": "Уровень игры",
+"modal.level.placeholder": "Твой уровень",
+"modal.level.beginner": "Новичок (Учусь)",
+"modal.level.middle": "Любитель (Играю)",
+"modal.level.advanced": "Продвинутый (Уверенно)",
+"modal.level.pro": "Профи (Турниры)",
+"modal.date.label": "Дата игры",
+"modal.date.hint": "(от 48 часов)",
+"modal.date.placeholder": "Выберите дату",
+"modal.time.label": "Время игры",
+"modal.time.placeholder": "Выберите время",
+"modal.time.morning": "Утро",
+"modal.time.day": "День",
+"modal.time.evening": "Вечер",
+"modal.calendar.month": "Декабрь 2026",
+"modal.calendar.mon": "Пн",
+"modal.calendar.tue": "Вт",
+"modal.calendar.wed": "Ср",
+"modal.calendar.thu": "Чт",
+"modal.calendar.fri": "Пт",
+"modal.calendar.sat": "Сб",
+"modal.calendar.sun": "Вс",
+"modal.submit": "Отправить заявку на поиск партнера",
 
+
+"paywall.unlockBtn": "Открыть по Паспорту (от $9)",
+
+
+
+
+
+
+
+"activate.title": "Активация Passport",
+"activate.subtitle": "Введите ваш Telegram ID, чтобы разблокировать локации.",
+"activate.label": "Telegram ID",
+"activate.placeholder": "например, 123456789",
+"activate.hint": "Не знаете ID? Напишите боту <a href=\"https://t.me/userinfobot\" target=\"_blank\" rel=\"noopener\">@userinfobot</a> — он пришлёт ваш числовой ID.",
+"activate.btn": "Проверить и активировать",
 
 
 

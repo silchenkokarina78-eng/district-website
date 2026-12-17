@@ -288,7 +288,6 @@
 
 
 
-
 <!-- МОДАЛКА АКТИВАЦИИ ПОДПИСКИ -->
 <div id="activateModal" class="paywall-overlay">
     <div class="paywall-card paywall-card--narrow">
@@ -304,21 +303,20 @@
                 <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
             </svg>
         </div>
-        <h2>Активация Passport</h2>
-        <p class="paywall-subtitle">Введите ваш Telegram ID, чтобы разблокировать локации.</p>
+        <h2 data-i18n="activate.title">Активация Passport</h2>
+        <p class="paywall-subtitle" data-i18n="activate.subtitle">Введите ваш Telegram ID, чтобы разблокировать локации.</p>
 
         <div class="activate-field">
-            <label for="tgIdInput">Telegram ID</label>
-            <input type="text" id="tgIdInput" inputmode="numeric" placeholder="например, 123456789" autocomplete="off">
-            <span class="activate-hint">Не знаете ID? Напишите боту <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — он пришлёт ваш числовой ID.</span>
+            <label for="tgIdInput" data-i18n="activate.label">Telegram ID</label>
+            <input type="text" id="tgIdInput" inputmode="numeric" placeholder="например, 123456789" data-i18n-placeholder="activate.placeholder" autocomplete="off">
+            <span class="activate-hint" data-i18n="activate.hint">Не знаете ID? Напишите боту <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — он пришлёт ваш числовой ID.</span>
         </div>
 
         <div id="activateStatus" class="activate-status"></div>
 
-        <button type="button" class="btn-activate-passport" id="activateBtn" onclick="activatePassport()">Проверить и активировать</button>
+        <button type="button" class="btn-activate-passport" id="activateBtn" onclick="activatePassport()" data-i18n="activate.btn">Проверить и активировать</button>
     </div>
 </div>
-
 
 
     <!-- Подключаем логику хаба и шапку -->

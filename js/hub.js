@@ -1391,9 +1391,9 @@ const lockedHintText = isRoute
 
                     <div class="paywall-cta-overlay">
                         <p class="cta-hint">${lockedHintText}</p>
-                        <button type="button" class="btn-unlock-passport" onclick="openPaywall()">
-                            ${drawerIcons.unlock} Открыть по Паспорту (от $9)
-                        </button>
+                      <button type="button" class="btn-unlock-passport" onclick="openPaywall()">
+    ${drawerIcons.unlock} ${t('paywall.unlockBtn', 'Открыть по Паспорту (от $9)')}
+</button>
                     </div>
                 </div>
             `;

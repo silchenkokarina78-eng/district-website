@@ -157,6 +157,90 @@ window.LOCALES.en = {
 
 
 
+
+
+
+
+// Modal
+"modal.close": "Close",
+"modal.title": "Quick request for manual opponent matching",
+"modal.subtitle": "No time to search? We'll connect you with the perfect opponent or coach. <br> Requests accepted at least 48 hours before the game.",
+"modal.name.label": "Your name",
+"modal.name.placeholder": "For example, Alexander",
+"modal.contact.label": "Contact details",
+"modal.contact.placeholder": "Telegram @username or Phone",
+"modal.city.label": "City",
+"modal.city.dubai": "Dubai",
+"modal.city.abuDhabi": "Abu Dhabi",
+"modal.city.riyadh": "Riyadh",
+"modal.city.tbilisi": "Tbilisi",
+"modal.city.lisbon": "Lisbon",
+"modal.city.barcelona": "Barcelona",
+"modal.city.london": "London",
+"modal.city.milan": "Milan",
+"modal.city.bali": "Bali",
+"modal.city.phuket": "Phuket",
+"modal.city.bangkok": "Bangkok",
+"modal.city.tokyo": "Tokyo",
+"modal.city.newYork": "New York",
+"modal.city.miami": "Miami",
+"modal.city.mexicoCity": "Mexico City",
+"modal.soon": "Soon",
+"modal.sport.label": "Sport",
+"modal.sport.placeholder": "Choose sport",
+"modal.sport.padel": "Padel",
+"modal.sport.tennis": "Tennis",
+"modal.level.label": "Skill level",
+"modal.level.placeholder": "Your level",
+"modal.level.beginner": "Beginner (Learning)",
+"modal.level.middle": "Intermediate (Playing)",
+"modal.level.advanced": "Advanced (Confident)",
+"modal.level.pro": "Pro (Tournaments)",
+"modal.date.label": "Game date",
+"modal.date.hint": "(from 48 hours)",
+"modal.date.placeholder": "Choose date",
+"modal.time.label": "Game time",
+"modal.time.placeholder": "Choose time",
+"modal.time.morning": "Morning",
+"modal.time.day": "Day",
+"modal.time.evening": "Evening",
+"modal.calendar.month": "December 2026",
+"modal.calendar.mon": "Mon",
+"modal.calendar.tue": "Tue",
+"modal.calendar.wed": "Wed",
+"modal.calendar.thu": "Thu",
+"modal.calendar.fri": "Fri",
+"modal.calendar.sat": "Sat",
+"modal.calendar.sun": "Sun",
+"modal.submit": "Send request to find a partner",
+
+
+"paywall.unlockBtn": "Unlock with Passport (from $9)",
+
+
+
+
+
+
+"activate.title": "Passport Activation",
+"activate.subtitle": "Enter your Telegram ID to unlock locations.",
+"activate.label": "Telegram ID",
+"activate.placeholder": "e.g., 123456789",
+"activate.hint": "Don't know your ID? Message <a href=\"https://t.me/userinfobot\" target=\"_blank\" rel=\"noopener\">@userinfobot</a> — it will send you your numeric ID.",
+"activate.btn": "Verify & Activate",
+
+
+
+
+
+
+
+
+
+
+
+
+
     // Страница "О проекте"
   "page.about.title": "About — District Sports Pass",
   "about.hero.title1": "Sports in Dubai",

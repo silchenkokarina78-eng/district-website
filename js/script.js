@@ -3,7 +3,7 @@
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-        // ==========================================================================
+    // ==========================================================================
     // 1. ГИБРИДНЫЙ ПОИСК ГОРОДА (Ввод + Полный список) И КАСТОМНЫЙ СЕЛЕКТ СПОРТА
     // ==========================================================================
     const cityWrapper = document.getElementById("heroCitySelect");
@@ -23,16 +23,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Фильтрация списка городов при вводе текста
     function filterCities(query) {
+        if (!cityDropdown) return;
         const clean = query.trim().toLowerCase();
         let hasVisible = false;
 
         cityItems.forEach(item => {
-            const cityName = item.querySelector("span").textContent.toLowerCase();
-            const cityTag = item.querySelector(".city-region-tag").textContent.toLowerCase();
-            const citySlug = item.dataset.value.toLowerCase();
+            const nameEl = item.querySelector("span");
+            const cityName = nameEl ? nameEl.textContent.toLowerCase() : "";
+            const citySlug = (item.dataset.value || "").toLowerCase();
 
-            // Ищем совпадение по русскому названию, стране или английскому ключу
-            if (!clean || cityName.includes(clean) || cityTag.includes(clean) || citySlug.includes(clean)) {
+            // Ищем только по названию города или его коду (без тега «Скоро»)
+            if (!clean || cityName.includes(clean) || citySlug.includes(clean)) {
                 item.style.display = "flex";
                 hasVisible = true;
             } else {
@@ -43,22 +44,23 @@ document.addEventListener("DOMContentLoaded", () => {
         // Показываем заглушку, если город пока не добавлен
         let emptyMsg = cityDropdown.querySelector(".empty-city-msg");
         if (!hasVisible) {
+            const isEn = document.documentElement.lang === "en";
             if (!emptyMsg) {
                 emptyMsg = document.createElement("div");
                 emptyMsg.className = "hero-dropdown-item empty-city-msg";
                 emptyMsg.style.color = "rgba(255,255,255,0.4)";
                 emptyMsg.style.cursor = "default";
-                emptyMsg.textContent = "Город скоро добавим...";
                 cityDropdown.appendChild(emptyMsg);
             }
+            emptyMsg.textContent = isEn ? "City coming soon..." : "Город скоро добавим...";
             emptyMsg.style.display = "flex";
         } else if (emptyMsg) {
             emptyMsg.style.display = "none";
         }
     }
 
-    if (cityInput && cityDropdown) {
-        // При клике в поле сразу открываем весь список всех 15 городов
+    if (cityInput && cityDropdown && cityWrapper) {
+        // При клике в поле сразу открываем весь список городов
         cityInput.addEventListener("focus", () => {
             if (sportDropdown) sportDropdown.classList.remove("open");
             if (sportWrapper) sportWrapper.classList.remove("open");
@@ -68,20 +70,19 @@ document.addEventListener("DOMContentLoaded", () => {
             cityWrapper.classList.add("open");
         });
 
-            const cityArrow = document.getElementById("cityArrowToggle");
-    if (cityArrow && cityDropdown) {
-        cityArrow.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const isOpen = cityDropdown.classList.contains("open");
-            if (isOpen) {
-                cityDropdown.classList.remove("open");
-                cityWrapper.classList.remove("open");
-            } else {
-                cityInput.focus();
-            }
-        });
-    }
-
+        const cityArrow = document.getElementById("cityArrowToggle");
+        if (cityArrow) {
+            cityArrow.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = cityDropdown.classList.contains("open");
+                if (isOpen) {
+                    cityDropdown.classList.remove("open");
+                    cityWrapper.classList.remove("open");
+                } else {
+                    cityInput.focus();
+                }
+            });
+        }
 
         // При вводе букв — фильтруем список на лету
         cityInput.addEventListener("input", () => {
@@ -91,14 +92,17 @@ document.addEventListener("DOMContentLoaded", () => {
             cityWrapper.classList.add("open");
         });
 
-        // Выбор города кликом из списка
+        // Выбор города кликом из списка (только активные)
         cityItems.forEach(item => {
             item.addEventListener("click", () => {
+                if (item.classList.contains("is-disabled")) return;
+
                 cityItems.forEach(i => i.classList.remove("selected"));
                 item.classList.add("selected");
 
-                cityInput.value = item.querySelector("span").textContent;
-                selectedCitySlug = item.dataset.value;
+                const nameEl = item.querySelector("span");
+                cityInput.value = nameEl ? nameEl.textContent : "";
+                selectedCitySlug = item.dataset.value || "";
 
                 cityDropdown.classList.remove("open");
                 cityWrapper.classList.remove("open");
@@ -107,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Логика выпадающего списка видов спорта
-    if (sportTrigger && sportDropdown) {
+    if (sportTrigger && sportDropdown && sportWrapper) {
         sportTrigger.addEventListener("click", (e) => {
             e.stopPropagation();
             if (cityDropdown) cityDropdown.classList.remove("open");
@@ -119,12 +123,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         sportItems.forEach(item => {
             item.addEventListener("click", () => {
+                if (item.classList.contains("is-disabled")) return;
+
                 sportItems.forEach(i => i.classList.remove("selected"));
                 item.classList.add("selected");
 
-                sportSelectedText.textContent = item.textContent;
-                sportSelectedText.classList.remove("placeholder");
-                sportHiddenInput.value = item.dataset.value;
+                if (sportSelectedText) {
+                    sportSelectedText.textContent = item.textContent.trim();
+                    sportSelectedText.classList.remove("placeholder");
+                }
+                if (sportHiddenInput) {
+                    sportHiddenInput.value = item.dataset.value || "";
+                }
 
                 sportDropdown.classList.remove("open");
                 sportWrapper.classList.remove("open");
@@ -134,11 +144,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Закрытие списков при клике мимо
     document.addEventListener("click", (e) => {
-        if (cityWrapper && !cityWrapper.contains(e.target)) {
+        if (cityWrapper && cityDropdown && !cityWrapper.contains(e.target)) {
             cityDropdown.classList.remove("open");
             cityWrapper.classList.remove("open");
         }
-        if (sportWrapper && !sportWrapper.contains(e.target)) {
+        if (sportWrapper && sportDropdown && !sportWrapper.contains(e.target)) {
             sportDropdown.classList.remove("open");
             sportWrapper.classList.remove("open");
         }
@@ -151,23 +161,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedSport = (sportHiddenInput && sportHiddenInput.value) ? sportHiddenInput.value : "all";
 
         if (!rawCity) {
-            cityInput.focus();
+            if (cityInput) cityInput.focus();
             return;
         }
 
-        // Если пользователь ввел город руками и не кликнул по пункту — ищем совпадение в списке
+        // Ищем совпадение только среди открытых (не is-disabled) городов
         if (!selectedCitySlug) {
             cityItems.forEach(item => {
-                const name = item.querySelector("span").textContent.toLowerCase();
-                const slug = item.dataset.value.toLowerCase();
+                if (item.classList.contains("is-disabled")) return;
+                const nameEl = item.querySelector("span");
+                const name = nameEl ? nameEl.textContent.toLowerCase() : "";
+                const slug = (item.dataset.value || "").toLowerCase();
                 if (name.startsWith(rawCity) || slug.startsWith(rawCity)) {
-                    selectedCitySlug = item.dataset.value;
+                    selectedCitySlug = item.dataset.value || "";
                 }
             });
         }
 
         const finalCity = selectedCitySlug || "dubai";
-        window.location.href = `hub.html?city=${finalCity}&sport=${selectedSport}`;
+        window.location.href = `hub.html?city=${encodeURIComponent(finalCity)}&sport=${encodeURIComponent(selectedSport)}`;
     };
 
     if (searchBtn) searchBtn.addEventListener("click", executeSearch);
@@ -176,7 +188,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (e.key === "Enter") executeSearch(e);
         });
     }
-
 
     // ==========================================================================
     // 2. ИНТЕРАКТИВНЫЙ ХОВЕР-ЭФФЕКТ НА КАРТОЧКАХ (Audience Section)
