@@ -409,6 +409,139 @@ main {
     color: #60A5FA;
 }
 
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+    .hub-page-body {
+        background-size: cover;
+    }
+
+    .hub-hero-section {
+        padding: 28px 16px 20px;
+    }
+
+    .hub-badge-country {
+        font-size: 11px;
+        padding: 5px 12px;
+        border-radius: 10px;
+    }
+
+    .hub-main-title {
+        font-size: 30px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 12px 0 8px;
+    }
+
+    .hub-hero-sub {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    .filters-section {
+        padding: 0 16px;
+        margin-bottom: 24px;
+    }
+
+    .filters-primary-card {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .filters-divider {
+        margin: 14px 0;
+    }
+
+    /* Поиск на всю ширину, кнопка сортировки — компактная по содержимому */
+    .search-sort-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .search-box-wrapper {
+        width: 100%;
+    }
+
+    .sort-box-wrapper,
+    .custom-sort-ui {
+        width: auto;
+    }
+
+    .search-box-wrapper input {
+        padding: 14px 16px 14px 42px;
+        font-size: 16px; /* Защита от автозума на iPhone */
+        border-radius: 12px;
+    }
+
+    .search-box-wrapper .search-icon {
+        left: 14px;
+    }
+
+    .custom-sort-btn {
+        width: auto;
+        padding: 10px 14px;
+        gap: 8px;
+        font-size: 13.5px;
+        border-radius: 12px;
+    }
+
+    /* Меню открывается от левого края кнопки и не улетает за экран */
+    .custom-sort-menu {
+        left: 0;
+        right: auto;
+        min-width: min(230px, calc(100vw - 60px));
+        max-height: 260px;
+        overflow-y: auto;
+        border-radius: 14px;
+    }
+
+    .custom-sort-item {
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+
+
+    /* Поднимаем верхнюю карточку фильтров над нижним рядом тегов */
+.filters-primary-card {
+    z-index: 20;
+}
+
+.filters-primary-card:has(.custom-sort-ui.open) {
+    z-index: 200;
+}
+
+/* Плотный непрозрачный фон меню сортировки, чтобы ничего не просвечивало */
+.custom-sort-menu {
+    background: #0d0f15;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    z-index: 210;
+}
+
+}
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ==========================================================================
    ТАБЫ ВИДОВ СПОРТА (ПЛАВНЫЙ СКРОЛЛ С МЯГКИМ ЗАТУХАНИЕМ ПО КРАЮ)
    ========================================================================== */
